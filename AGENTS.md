@@ -4,14 +4,13 @@
 sell it, buy stupid upgrades, grow until you eat things you shouldn't.
 
 Status: PREP. Do not write game code until Brian says the jam has started.
-Before then, only work on docs/, prompts/ and the helper tools in docs/TOOLS.md.
-There is deliberately no src/ and no index.html. Jam rule: no code for the submission may be generated
-before 1:00 PM on jam day. Don't create any, not even a starter. On jam day, write all of it fresh.
+Before then this repo holds only prompts and docs, and that's all you work on. No code at all: no game, no
+project setup, no packages, no tools. Brian wants everything built during the jam, tools included.
+On jam day, write all of it fresh. Don't copy tools or code from git history.
 
 - docs/SPEC.md      decisions, numbers, event names, traps. Read this before building anything
 - docs/IDEAS.md     every idea, how it works, cost, and whether it's in
 - docs/RESEARCH.md  where the numbers and advice come from
-- docs/TOOLS.md     the helper tools and how to use them
 - prompts/          what Brian pastes, numbered in order
 - prompts/briefs/   one per subagent job, plus message.md, the text every subagent gets
 
@@ -39,10 +38,12 @@ Saturday 2 January 2027. Voting is one hour, 5:15 to 6:15, so the first minutes 
 - Theme plan (per area: name, ground and sky color, 5 foods, giant): TBD
 - Built so far: nothing
 - Rule from lidl: prepare as much as you want, but no game code for the submission before 1:00.
-  Nothing in tools/ or vite.config.js ends up in the submission.
 
 ## Stack
-Three.js, TypeScript, Vite. No physics library, no UI framework, no new packages without asking.
+Three.js, TypeScript, Vite. No physics library, no UI framework.
+Brian has approved these packages: three, @types/three, vite, typescript, vite-plugin-singlefile, playwright-core.
+Ask before adding any other. These versions worked together on 28 December: three 0.188.0, vite 8.4.6,
+typescript 7.1.2, vite-plugin-singlefile 2.3.4, playwright-core 1.66.1. Playwright uses the installed Edge.
 
 ## Where things go
 One subject per file, so subagents can work side by side.
@@ -62,12 +63,15 @@ One subject per file, so subagents can work side by side.
 - src/tuning.json    feel numbers: { "group": { "name": [value, min, max] } }
 - src/tuning.ts      exports sliders (that raw data) and tuning (tuning.group.name = the live number)
 - src/main.ts        starts everything and connects the parts
+- tools/             test and shipping tools, never part of the game
 
 ## Commands
+These exist once the tools subagent has built them, during the core loop (prompts/briefs/tools.md).
+Until then, test in the built-in browser.
 - npm run dev      play locally; press ` for live sliders, which save themselves
 - npx tsc          type-check only. The one command subagents may run, unless their job names another
 - npm run build    type-check and build the single file
-- npm run check    opens the build in Edge, mashes keys, prints problems. No bot yet
+- npm run check    opens the build in Edge, mashes keys, prints problems
 - npm run shots    4 check-in screenshots into submit/
 - npm run pacing   simulates the economy, prints when each upgrade happens
 - npm run snapshot -- "what works"   save a working version (commits; automatic on jam day once check is OK)
@@ -76,11 +80,13 @@ One subject per file, so subagents can work side by side.
 
 ## Subagents (jam day)
 Brian wants work done in parallel. The wave prompts say when. The main session is the lead.
-- The lead builds the core loop and src/events.ts alone first. Everything plugs into those.
+- The lead builds the core loop and src/events.ts first. Everything plugs into those. Only the tools are built
+  beside it.
 - At most 3 builders at once, all in this folder. No worktrees: merging costs more than it saves.
 - Every file has one owner per wave. Never edit a file you don't own, not even one line.
   If you need a change there, put it in your report and the lead makes it.
-- Only the lead edits src/main.ts, src/events.ts, AGENTS.md and package.json.
+- Only the lead edits src/main.ts, src/events.ts, AGENTS.md and package.json. During the core loop, package.json
+  and vite.config.js belong to the tools subagent.
 - Only the lead runs build, check, shots, snapshot, pack and back. They share dist/ and git.
 - Each builder may add its own group to src/tuning.json with a small edit.
 - Builders run npx tsc before reporting. Ignore errors in files you don't own.
@@ -89,11 +95,42 @@ Brian wants work done in parallel. The wave prompts say when. The main session i
 - Reports are claims, not proof. The lead checks before telling Brian that something works.
 - Run shots as soon as a version works, so a check-in never waits.
 
+## Routines for the lead
+The prompts say "start routine" and "finish routine". They mean these. Don't explain them to Brian, just do them.
+
+**Start routine**, before any wave or bug pass
+1. Read this file and docs/SPEC.md. Check the time.
+2. Run check. If it fails, fix that first.
+3. Snapshot if this version isn't saved yet.
+4. Make sure src/events.ts and every action in SPEC section 8 exist.
+
+**Finish routine**, after any wave or build step
+1. Run npx tsc and fix every error, then connect what the reports ask for.
+2. Run check and fix what it finds, worst first.
+3. Test every "Done when" line in the briefs with the test controls in SPEC section 8. Never assume.
+4. Run pacing, with the game's own prices where they exist and the planned ones from SPEC section 6 for the rest.
+5. Set the 4 pictures in the shots tool to what the prompt asks for, run it, and look at the pictures.
+   Fix what's ugly or unreadable. Give Brian the folder, ready to post.
+6. Update "Built so far" above, 5 lines at most. Snapshot once check says OK.
+
+A tool is missing or broken? Do that step by hand in the built-in browser, and tell Brian in one line. Never spend
+more than 5 minutes repairing a tool. No snapshot tool yet: commit, and tag it v001 and so on yourself.
+
+**File name:** the final file is called after the game title, in lowercase with dashes.
+**Pacing job in wave 3:** that subagent also owns the pacing tool and may run it.
+**Shipping:** run check, then pack. If pack refuses, make the smallest fix. After 4:43 use pack with --force.
+
+## Finishing without Claude
+For Brian, if the usage runs out. In a terminal in this folder:
+1. `npm run pack` makes the final file in submit/. If it refuses: `npm run pack -- --force`
+2. The game is broken? `npm run back` returns to the last version that worked. Then pack again
+3. `npm run shots` makes 4 pictures for a check-in
+
 ## Working style (saves tokens)
 - Read only the files the task needs. Keep files under about 300 lines.
 - Prefer an entry in src/content/ over new code.
 - Make small edits; don't rewrite whole files.
-- Run check after gameplay changes. Take screenshots only for visual problems.
+- Run check after gameplay changes, once it exists. Take screenshots only for visual problems.
 - The machine is built from basic shapes, so upgrades can change it. No generated 3D models.
 - Food and scenery may use free low-poly models from the Mint plugin. Put GLB files in src/models/ and
   import them with ?url so they end up inside the single file. Never use public/. Limits are in the briefs.

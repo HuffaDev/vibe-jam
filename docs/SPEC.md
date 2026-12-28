@@ -74,7 +74,7 @@ Everything is measured in machine lengths, so it feels the same at every size.
 - Never spawn things on the player, on the base, or inside each other.
 
 ## 6. Money
-Tested with npm run pacing: a perfect player finishes in about 1.9 hours, a person in about 2.5 to 3.
+Tested in a simulation before the jam: a perfect player finishes in about 1.9 hours, a person in about 2.5 to 3.
 
 - One thing of tier N is worth 2 to the power N dollars, before bonuses.
 - Prices don't follow one formula. **Growing unlocks the next few upgrade levels.** Without that rule,
@@ -162,12 +162,12 @@ every builder's file type-checks from the first minute. Only the lead changes na
 - Rules files (game, save, perks) never touch Three.js, the page or the keyboard. What perks look like goes in
   src/perk-visuals.ts. The one exception: save uses localStorage and page events.
 - Files in src/content/ hold plain data only: no imports except import type, no functions, no enums.
-  The pacing tool reads them directly.
+- Every upgrade row uses these field names: name, stat, times or plus, costs (one per level), sizes (one per level).
 - Every part has one update(dt) called by src/main.ts in a fixed order: input, player, world, game, perks,
   helpers, camera, fx, ui, draw. dt is in seconds and never more than 0.05.
 - While cards or the pause menu are open, everything except ui, fx and drawing stops. The shop never pauses.
 
-**Test controls.** window.__debug works in every build, because the tools use it:
+**Test controls.** window.__debug works in every build, because all testing uses it:
 money(amount), size(number), area(number), perk(name), fillPerk(), golden(), giant(), buyAll(), and
 state(), which returns money, size, area, tank, tank size, position, heading, base position, position of the
 nearest food, levels, perks and whether cards are open. window.__renderer is the Three.js renderer.

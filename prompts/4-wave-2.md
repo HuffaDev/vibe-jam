@@ -1,15 +1,15 @@
 Wave 2: perks, areas, helpers, and drift boost. Reports by 2:35, connected by 2:55.
 
-First, yourself:
-1. Read AGENTS.md (all of Subagents) and docs/SPEC.md. Check the time.
-2. Run npm run check. If it fails, fix that before starting anyone.
-3. Snapshot if this version isn't saved yet, so a bad wave can be undone. Don't ask.
-4. Fix anything I complained about since the last wave, if it takes under 5 minutes. List the rest.
-5. Make sure src/world.ts can show any area from data in src/content/areas.ts, and that has(perk), pull, eatAround,
-   spawn, push and addBonus really work. Subagents A and B depend on them.
+What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
-Then start 3 subagents at the same time, in one message. Give each the text in prompts/briefs/message.md with
-the blanks filled in:
+First do the start routine in AGENTS.md. Then turn my notes into work: fix what takes under 5 minutes now, and
+give the rest to whoever owns those files. Tell me in one line where each note went.
+
+Before anyone starts, make sure these really work, because A and B depend on them: showing any area from the
+data in src/content/areas.ts, and the actions has, pull, eatAround, spawn, push and addBonus.
+
+Then start 3 subagents at the same time, in one message. Each gets the text in prompts/briefs/message.md with
+the blanks filled in, plus my notes for its files:
 
 | | Brief | Owns |
 |---|---|---|
@@ -19,26 +19,28 @@ the blanks filled in:
 
 You own everything else, including src/game.ts, src/player.ts, src/save.ts and src/fx.ts.
 
-While they work, build drift boost in src/player.ts: hold Space in a turn to slide and charge, let go to shoot
-forward. Three charge levels, shown by sparks changing color behind the wheels, and a sound for each. The boost
-lasts 0.8 seconds at up to 1.8 times top speed. Steering still works during a slide. Holding Space while going
-straight does nothing bad. Put the numbers in src/tuning.json.
-Don't run build, check or shots until all 3 are back.
+While they work, build **drift boost** in src/player.ts:
+- Hold Space in a turn to slide and charge. Let go to shoot forward
+- Three charge levels. The sparks behind the wheels change color at each one, with a rising sound
+- The boost lasts 0.8 seconds, at 1.3, 1.5 or 1.8 times top speed. The view widens and settles back
+- Steering works during the slide, and a slide never turns you around completely
+- Holding Space while driving straight or standing still does nothing bad
+- A beginner who never touches Space misses nothing. Someone who uses it always feels faster
+- It works the same at sizes 0, 8 and 16. The numbers go in src/tuning.json
 
-If someone isn't back by 2:38, ask them to stop and report what they have.
+If someone isn't back by 2:38, tell them to stop and report what they have.
 
-When all 3 are back:
-1. Run npx tsc and fix every error. Then connect what they asked for: bonuses, saving of new fields, sounds.
-2. Run npm run check and fix what it reports, worst first.
-3. Load a save made before this wave. It must work, with nothing lost.
-4. Go through every "Done when" line in the 3 briefs. Test with window.__debug: visit all areas, give every perk.
-5. Run npm run pacing. It must say OK.
-6. Set the 4 SCENES in tools/shots.mjs to: perk cards open, a wild perk working, eating the first giant, area 2
-   or later. Run npm run shots and look at two pictures.
-7. Update "Built so far" in AGENTS.md in 5 lines at most.
-8. Snapshot once check says OK.
+When all 3 are back, connect everything. These moments cross several files:
+- **Eating a giant:** the hole opens, the area is announced, any perk cards wait their turn, and the camera
+  shows the way
+- **Entering an area:** new colors, food, helpers and shop rows all arrive together, behind one fade
+- **Picking a perk:** it works the moment the cards close, with a sound and something to see
+- **Saves from wave 1** load without losing anything, and get the new fields
 
-It's 2:50 and not finished? Hide what doesn't work: an area that isn't ready stays locked, a broken perk
-leaves the list. Run npm run shots so I can post at 3:00.
+Then do the finish routine. Visit every area and give yourself every perk. Pictures: perk cards open, a wild
+perk at work, eating the first giant, area 2 or later.
 
-Finish with 5 lines: what's new, what to try, what felt weak, what's unfinished, and the snapshot's version.
+It's 2:50 and not finished? Hide what doesn't work: an unfinished area stays closed, a broken perk leaves the
+list. Give me 4 pictures so I can post at 3:00.
+
+Finish with 5 lines: what's new, what to try, what felt weak, what's unfinished, and the version.

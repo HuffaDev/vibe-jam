@@ -1,31 +1,46 @@
 The jam has started. The key element is: [KEY ELEMENT]
 
-If the line above still has brackets, stop and ask me. Don't guess.
+If that line still has brackets, stop and ask me. Don't guess. Read AGENTS.md, docs/SPEC.md and docs/IDEAS.md.
+Write no code yet.
 
-Read AGENTS.md, docs/SPEC.md and docs/IDEAS.md. Write no code yet.
+Give me 3 ways to make the key element the star of this game, each in a different role.
 
-Give me 3 different ways to make the key element the star of this game. Each takes a different role:
-the vehicle, the food, the giant you eat, the narrator, or the reason you're eating everything.
-The key element must be impossible to miss in the first 10 seconds, and matter for the whole game. A
-sticker on the side doesn't count: if you could remove it without changing the game, it's too weak.
+What kind of thing is it? Start from the matching row:
 
-For each idea, in under 80 words:
+| If it's a... | Strong roles |
+|---|---|
+| Character or creature | It is the machine. It rides on top and comments. It's the giant. It runs the base and buys everything |
+| Object or food | It's what you eat, in 20 sizes. It's what the machine is built from. It's the money |
+| Place | It's one of the areas, and the last giant is the place itself |
+| Rule or ability | It's how suction, growing or selling works |
+| Mood, style or word | It's how everything looks and how the narrator talks, plus one thing you can point at |
+
+Every idea must pass this test:
+- Impossible to miss in the first 10 seconds, and still there after an hour
+- If you removed it, the game would stop making sense. A sticker on the side doesn't count
+- It has a voice, a sound or a reaction. It isn't scenery
+- A stranger gets it from one screenshot
+- It can be built from basic shapes and free low-poly models, without mouth animation, story scenes, new
+  controls, or a real person or brand. If it has to talk, it talks in short text with a small noise for each
+  word
+- If it's supposed to be annoying, it's funny to watch and never gets in the way of playing
+
+For each idea, in under 90 words:
 - The joke, in one deadpan sentence
 - What players see and hear in the first 10 seconds
-- The 4 areas, and the giant thing eaten at the end of each. The last one should be absurd
-- What it costs: which files in docs/SPEC.md have to work differently
+- The 4 areas and the giant at the end of each. Every giant is a bigger surprise than the last, and the fourth
+  is something nobody should be able to eat
+- Which parts of docs/SPEC.md would have to work differently. "None" is the best answer
 - The biggest risk
 
-Judge them by: is it funny in a screenshot, will a stranger get it in 10 seconds, and can it be built from
-basic shapes and free low-poly models? Drop ideas that need talking animation, story scenes, new controls,
-or a real person or brand.
-
-Then say which one you'd pick and why, in one sentence, and stop. I'll choose.
+Say which one you'd pick and why, in one sentence. Then stop. If I answer "you pick", use yours.
 
 After I choose, still without code:
-1. In AGENTS.md, fill in the Jam day section: key element, chosen idea, game title, and the theme plan:
-   for each area its name, ground and sky colors, 5 foods (2 for the first size, then 1 per size), and
-   its giant. Add the machine's look and the narrator's voice in one line each. Set Status to BUILDING.
-2. In docs/SPEC.md, change only what the idea forces. Tell me each change in one line.
-3. Set NAME in tools/pack.mjs to the game title in lowercase with dashes.
+1. Fill in the Jam day section of AGENTS.md: key element, idea, title, the machine's look, and the narrator's
+   voice with two sample lines. Set Status to BUILDING. The title is 1 to 3 words, easy to say out loud, and
+   makes someone ask what it is.
+2. Fill in the theme plan there. For each area: name, ground, sky and accent colors, 5 foods in order of size,
+   its giant, and one surprise. Check the ladder: each food is something you'd clearly believe is bigger than
+   the last, and at least one per area makes you laugh. No food appears twice.
+3. Change docs/SPEC.md only where the idea forces it. Tell me each change in one line.
 4. Remind me to screenshot this window with the Windows clock showing before I paste the next prompt.

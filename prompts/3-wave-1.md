@@ -1,13 +1,13 @@
 Wave 1: shop and saving, growth and food, machine and sound. Reports by 1:52, connected by 2:05.
 
-First, yourself:
-1. Read AGENTS.md (all of Subagents) and docs/SPEC.md. Check the time.
-2. Run npm run check. If it fails, fix that before starting anyone.
-3. Snapshot if this version isn't saved yet, so a bad wave can be undone. Don't ask.
-4. Check that src/events.ts and every action in SPEC section 8 exist. Add what's missing now.
+What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
-Then start 3 subagents at the same time, in one message. Give each the text in prompts/briefs/message.md with
-the blanks filled in:
+First do the start routine in AGENTS.md. If the tools subagent is still working, let it finish its current step and
+report. What's missing isn't urgent. Then turn my notes into work: fix what takes under 3 minutes now, and
+give the rest to whoever owns those files. Tell me in one line where each note went.
+
+Then start 3 subagents at the same time, in one message. Each gets the text in prompts/briefs/message.md with
+the blanks filled in, plus my notes for its files:
 
 | | Brief | Owns |
 |---|---|---|
@@ -15,24 +15,22 @@ the blanks filled in:
 | B | prompts/briefs/growth-and-food.md | src/game.ts, src/player.ts, src/world.ts, src/models.ts, src/models/, src/content/foods.ts, src/content/areas.ts |
 | C | prompts/briefs/machine-and-sound.md | src/machine.ts, src/fx.ts |
 
-You own everything else. While they work, don't touch their files and don't run build, check or shots. You may
-improve lighting, ground and sky in src/main.ts.
+You own everything else. While they work, don't touch their files. Improve the light, ground and sky in
+src/main.ts, so the first screenshot already looks good.
 
-When a report comes in, read it, and note what you have to connect. If someone isn't back by 1:55, ask them to
-stop and report what they have.
+If someone isn't back by 1:55, tell them to stop and report what they have.
 
-When all 3 are back:
-1. Run npx tsc and fix every error. Then connect: events to sounds, growth to camera and machine, shop to game.
-2. Run npm run check and fix what it reports, worst first.
-3. Go through every "Done when" line in the 3 briefs. Test with window.__debug, don't assume.
-4. Make tools/pacing-table.mjs use the rows from src/content/upgrades.ts. Keep its own rows for anything the game
-   doesn't have yet (helpers, odd parts, giants). Run npm run pacing. It must say OK.
-5. Set the 4 SCENES in tools/shots.mjs to: first purchase, mid-growth, size 3 among big food, the shop open.
-   Run npm run shots and look at two of the pictures. Fix anything ugly or unreadable.
-6. Update "Built so far" in AGENTS.md in 5 lines at most.
-7. Snapshot once check says OK.
+When all 3 are back, connect everything. These moments cross several files, so nobody else will get them
+right:
+- **Growing:** the camera, machine, sound, dust and food all react together, not one after the other
+- **Buying:** the key press, the sound, the change on the machine and the new price happen in the same instant
+- **Selling:** things stream out while the money climbs and the sound rises, and all three end together
+- **Loading a save:** no sounds, texts or animations fire for things that happened last time
 
-It's 2:00 and not finished? Run npm run shots on the last working build and tell me, so I can post them. Then go
-on. At 2:10, drop what isn't working and list it.
+Then do the finish routine. Pictures: the first purchase, the middle of a growth, size 3 among big food, the
+shop open.
 
-Finish with 5 lines: what's new, what to try, what felt weak, what's unfinished, and the snapshot's version.
+It's 2:00 and not finished? Give me pictures of the last working version so I can post them, then go on. At
+2:10, drop what isn't working and list it.
+
+Finish with 5 lines: what's new, what to try, what felt weak, what's unfinished, and the version.

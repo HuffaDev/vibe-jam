@@ -1,39 +1,60 @@
-Build the core loop, plus the skeleton everything else plugs into. Deadline 1:35, so check the time as you
-go. Read AGENTS.md and docs/SPEC.md first. Follow SPEC sections 2 to 6, 8, 11 and 12 exactly.
-Do this yourself, without subagents. Write everything fresh: nothing from before 1:00 may be reused.
+Build the core loop, and the skeleton everything else plugs into. Deadline 1:35, so check the time as you go.
+Read AGENTS.md and docs/SPEC.md first. Follow SPEC sections 2 to 6, 8, 11 and 12 exactly. Write everything
+fresh: no code from before 1:00 may be reused, also not from git history.
 
 If the Jam day section of AGENTS.md isn't filled in, stop and tell me to finish the reveal first.
 
-Build in this order, so there is always something playable:
-1. index.html, src/main.ts, src/tuning.json, src/tuning.ts. An area with ground, light, camera and the machine
-   driving. The slider panel in tools/ adds itself. Put every feel number in tuning.json: top speed, pickup,
-   brake, turning at a crawl and at top speed, suction length and width, pull strength, camera distance,
-   height and smoothing. Get driving right before anything else.
-2. The start food in SPEC section 5, suction, the tank, the base, automatic selling, money.
-3. HUD: money, tank, arrow to the base, the one line of help, the title that fades.
-4. One working purchase: Nozzle at 8. A plain button and the 1 key. The machine changes visibly.
-5. The skeleton: every file AGENTS.md lists, all events and all actions from SPEC section 8, with
-   do-nothing versions of what comes later. All stats go through game.stat(). Add window.__debug and
-   window.__renderer.
-6. The theme: the machine already looks like the chosen idea, and the key element is on screen.
+**First, in under 3 minutes: the project.** Install the approved packages from AGENTS.md. Set up strict
+TypeScript, a dev server, and a build that puts everything into the single file dist/index.html, models included.
+Add a .gitignore for node_modules, dist and submit if there isn't one. Show one colored cube, and open the built
+file from disk to prove that it works.
 
-Not in this step, even if it's easy: more upgrades, growing, saving, perks, more areas, sound,
-downloaded models, menus. Three subagents build those next.
+**Then start 1 subagent for the tools**, so they're ready when the game is. It gets the text in
+prompts/briefs/message.md with the blanks filled in, and the brief prompts/briefs/tools.md. It owns tools/,
+package.json and vite.config.js until it reports. Don't wait for it.
+
+**Everything else you build yourself, without subagents.**
+
+Build in this order, so there is always something playable:
+
+1. **Driving.** Ground, light, camera, and the machine as a simple shape. Get this right before anything else,
+   because the player does it for hours. What good feels like:
+   - It moves the moment a key goes down, and reaches full speed in about half a second
+   - It turns where you point it, without sliding. Sliding comes later, and only when you ask for it
+   - It leans a little into turns, and the camera follows a moment later, like it's on a rubber band
+   - Letting go rolls to a stop in about one second. Braking is twice as fast
+   - Driving in circles for a minute is already a bit fun
+
+   All feel numbers go in src/tuning.json: speed, pickup, braking, turning at a crawl and at top speed,
+   suction length and width, pull strength, camera distance, height and delay.
+2. **Eating.** The start food from SPEC section 5, suction, and the tank. Things wobble, slide, shrink and
+   vanish into the mouth. Eating five in a row should feel like popcorn, even without sound.
+3. **Selling.** The base, automatic selling, money that counts up.
+4. **What to do next is always clear.** Money, tank, the arrow to the base when the tank is full, one line of
+   help, and the title that fades.
+5. **One purchase.** Nozzle at 8, with a plain button and the 2 key. Key 1 is kept for Grow. The machine
+   changes so you can see it.
+6. **The skeleton.** Every file AGENTS.md lists, all events and all actions from SPEC section 8, with
+   do-nothing versions of what comes later. All stats go through game.stat(). Add the test controls.
+7. **The theme.** The machine looks like the chosen idea, the key element is on screen, and it does something.
+
+Not in this step, even if it's easy: more upgrades, growing, saving, perks, more areas, sound, downloaded
+models, menus. Three subagents build those next.
 
 Done when all of these are true. Check each one, don't assume:
 - [ ] Holding W from a fresh start fills the tank within 12 seconds
-- [ ] First sale and first purchase are possible within 20 seconds
-- [ ] The machine can turn a full circle at a crawl and at top speed, and drive onto the base from any side
+- [ ] The first sale and first purchase are possible within 20 seconds
+- [ ] It can turn a full circle at a crawl and at top speed, and drive onto the base from any side
 - [ ] Letting go of all keys stops it. Clicking another window while driving also stops it
 - [ ] Space and the arrow keys don't scroll the page
 - [ ] The tank never goes over its limit, and selling an empty tank does nothing
-- [ ] Every file in AGENTS.md exists, and npx tsc has no errors
-- [ ] npm run check says OK, with under 40 draw calls
+- [ ] Someone who has read nothing knows what to do after 5 seconds
+- [ ] Every file in AGENTS.md exists, without type errors, and with under 40 draw calls in total
 
-If it's 1:30 and something isn't done, finish steps 1, 2, 4 and 5 and leave the rest. The skeleton can't be
-skipped: the next step depends on it.
+If it's 1:30 and something isn't done, finish 1, 2, 3, 5 and 6 and leave the rest. Never skip the skeleton:
+the next step depends on it.
 
-Then set the 4 SCENES in tools/shots.mjs to show the machine driving, eating, a full tank and selling, using
-window.__debug. Run npm run shots and look at one picture yourself. When check says OK,
-snapshot. Finish with 5 lines: what works, what to try, which sliders matter most, what you skipped, and the
-snapshot's version.
+Tools not ready by 1:33? Test by hand in the browser, and take the 4 pictures yourself.
+
+Then do the finish routine. Pictures: driving, eating, a full tank, selling. Finish with 5 lines: what works,
+what to try, which feel numbers matter most, what you skipped, and the version.

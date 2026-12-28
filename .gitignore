@@ -1,0 +1,4 @@
+node_modules/
+dist/
+submit/
+.claude/settings.local.json

@@ -1,0 +1,26 @@
+{
+  "name": "vibe-jam",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc && vite build",
+    "check": "node tools/check.mjs",
+    "shots": "node tools/shots.mjs",
+    "pack": "node tools/pack.mjs",
+    "pacing": "node tools/pacing.mjs",
+    "snapshot": "node tools/snapshot.mjs save",
+    "back": "node tools/snapshot.mjs back"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

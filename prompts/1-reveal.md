@@ -40,8 +40,8 @@ After I choose, still without code:
    voice with two sample lines. Set Status to BUILDING. The title is 1 to 3 words, easy to say out loud, and
    makes someone ask what it is.
 2. Fill in the theme plan there. For each area: name, ground, sky and accent colors, 5 foods in order of size,
-   its giant, and what its twist from SPEC section 5 looks like in this theme. Check the ladder: each food is
-   something you'd clearly believe is bigger than the last, and at least one per area makes you laugh. No food
-   appears twice.
+   its giant and what's hidden inside it, its ground cover, and what its twist from SPEC section 5 looks like
+   in this theme. Check the ladder: each food is something you'd clearly believe is bigger than the last, and
+   at least one per area makes you laugh. No food appears twice.
 3. Change docs/SPEC.md only where the idea forces it. Tell me each change in one line.
 4. Remind me to screenshot this window with the Windows clock showing before I paste the next prompt.

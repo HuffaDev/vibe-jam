@@ -13,7 +13,9 @@ What I noticed myself: [YOUR NOTES, OR "NOTHING"]
    only bad luck or only had to do with the practice theme. Those need no change.
 3. If a step took longer than planned, don't just move the times. Say what should be cut or done in parallel
    instead. The day still ends at 5:00.
-4. If wave 1 took more than 40 minutes, suggest a smaller plan for the whole day.
+4. If wave 1 took more than 40 minutes, suggest a smaller plan for the whole day. If it all went faster than
+   planned, give the time to the polish rounds, not to more features.
+5. Did my opinion match the scores in the polish rounds? If not, change how rounds are judged.
 
 Stop there and wait for my OK. Then make the changes. Keep every file as short as it is now, or shorter: a new
 rule should replace an old one where possible. At the end, check that file names, section numbers, file owners

@@ -12,7 +12,8 @@ most: driving and eating.
 3. **Driving:** leaning, dust, tire marks, a wider view at speed, small bumps when landing or braking
 4. **Selling:** a fountain, a rising run of sounds, a number that lands with weight
 5. **Reactions:** food that notices you. It shivers, tries to hide or looks up. Once, right before it's eaten
-6. **The giant:** fear before, silence during, one ridiculous sound after
+6. **The giant:** it rattles before you may, comes apart faster and faster, then silence, and one ridiculous
+   last piece
 7. **Standing still:** something small and funny happens if you wait 20 seconds
 8. **Words:** replace the 5 flattest lines in the game with better ones, following SPEC section 9. For lines
    in files you don't own, put the new text in your report

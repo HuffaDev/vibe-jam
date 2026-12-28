@@ -10,6 +10,7 @@ On jam day, write all of it fresh. Don't copy tools or code from git history.
 
 - docs/SPEC.md      decisions, numbers, event names, traps. Read this before building anything
 - docs/AFTER-JAM.md the plan for a version that lasts for days. Not for jam day
+- docs/POLISH-LOG.md  written on jam day: what each polish round tried, and what worked
 - docs/IDEAS.md     every idea, how it works, cost, and whether it's in
 - docs/RESEARCH.md  where the numbers and advice come from
 - prompts/          what Brian pastes, numbered in order
@@ -63,6 +64,8 @@ One subject per file, so subagents can work side by side.
 - src/requests.ts    odd requests from the base, trophies
 - src/ui.ts          menus, shop, HUD
 - src/fx.ts          sound made from code (no audio files), particles, shake
+- src/ground.ts      ground, cover and trail, sky, clouds, distance, light
+- src/quality.ts     the three quality levels, and picking one
 - src/models.ts      loads the 3D model files in src/models/
 - src/tuning.json    feel numbers: { "group": { "name": [value, min, max] } }
 - src/tuning.ts      exports sliders (that raw data) and tuning (tuning.group.name = the live number)
@@ -83,7 +86,7 @@ Until then, test in the built-in browser.
 - npm run pack     build, check and copy the final file to submit/
 
 ## Subagents (jam day)
-Brian wants work done in parallel. The wave prompts say when. The main session is the lead.
+Brian wants work done in parallel. The prompts say when. The main session is the lead.
 - The lead builds the core loop and src/events.ts first. Everything plugs into those. Only the tools are built
   beside it.
 - At most 3 builders at once, all in this folder. No worktrees: merging costs more than it saves.
@@ -95,7 +98,7 @@ Brian wants work done in parallel. The wave prompts say when. The main session i
 - Each builder may add its own group to src/tuning.json with a small edit.
 - Builders run npx tsc before reporting. Ignore errors in files you don't own.
 - Every builder gets the text in prompts/briefs/message.md with the blanks filled in, nothing less.
-- After a wave the lead connects everything, tests every "Done when" line, runs check, and fixes.
+- After a wave or polish round the lead connects everything, tests every "Done when" line, runs check, and fixes.
 - Reports are claims, not proof. The lead checks before telling Brian that something works.
 - Run shots as soon as a version works, so a check-in never waits.
 
@@ -121,7 +124,7 @@ A tool is missing or broken? Do that step by hand in the built-in browser, and t
 more than 5 minutes repairing a tool. No snapshot tool yet: commit, and tag it v001 and so on yourself.
 
 **File name:** the final file is called after the game title, in lowercase with dashes.
-**Pacing job in wave 3:** that subagent also owns the pacing tool and may run it.
+**Pacing job with the curveball:** that subagent also owns the pacing tool and may run it.
 **Shipping:** run check, then pack. If pack refuses, make the smallest fix. After 4:43 use pack with --force.
 
 ## Finishing without Claude

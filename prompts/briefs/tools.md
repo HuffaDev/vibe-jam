@@ -6,8 +6,8 @@ Files: tools/, package.json, vite.config.js. The lead has already set up the pro
 None of this ends up in the game. Keep it small: plain JavaScript files for Node, one per tool, with no
 packages beyond the ones already installed.
 
-**Minimum version:** steps 1 to 3. The lead needs those by 1:30. Report as soon as they work, and say you're
-going on with the rest.
+**Minimum version:** steps 1 to 3. The lead needs those after about 10 minutes. Report as soon as they work,
+and say you're going on with the rest.
 
 ## Build in this order
 

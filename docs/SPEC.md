@@ -76,6 +76,22 @@ Everything is measured in machine lengths, so it feels the same at every size.
 - Put 12 small things straight ahead of the start, so the first tank fills by driving forward.
 - Never spawn things on the player, on the base, or inside each other.
 
+**Giants come apart.** A giant is never swallowed whole. It's built from 30 to 60 separate pieces, and you take it down.
+- The pieces belong to 4 to 6 stages, from the outside in: first what's loose, then the roof or the skin, then the walls,
+  then what was hidden inside. The last piece is the best joke.
+- Suction pulls off the nearest piece of the current stage. It rattles, tears loose, tumbles toward you and shrinks on the
+  way in. What has lost its support drops and bounces.
+- The whole giant takes 10 to 15 seconds at the size where it first becomes edible. Driving away and coming back is fine:
+  what's gone stays gone, also after a reload.
+- Each piece pays its share. Pieces need no room in the tank.
+- One size too early, nothing comes off, but the loosest piece rattles when you get close. That's the promise.
+
+**The ground cover gets eaten too.** Every area has one: grass, leaves, snow, sand, loose paper. The machine clears a
+visible trail through it, as wide as its mouth, which stays as long as you're in the area.
+- It pays nothing and never fills the tank. It's there because it feels good, and shows where you've been.
+- It's lower than a quarter of the smallest food, and thinner around food. It must never hide anything.
+- It moves in the wind, and bends away from the machine.
+
 **Every area changes how you play.** Bigger numbers alone get boring; repetition is the main complaint about games
 like this one. Each area has one twist, dressed up in the theme:
 
@@ -141,7 +157,7 @@ scientific notation, never NaN. If money is ever not a real number, keep the las
 - One localStorage entry named vibejam-save, holding a version number and the fields below.
 - Save after every purchase, perk, growth and new area, every 5 seconds, and when the page is hidden.
 - Fields: version, money, size, level of each upgrade, perks owned, perk progress, kinds eaten, areas
-  opened and cleared, current area, tank contents, current request and trophies, sound on or off, totals for the
+  opened and cleared, current area, tank contents, current request and trophies, pieces eaten of each giant, sound on or off, quality setting, totals for the
   ending, time of the last save.
 - Loading: check every field. Missing or wrong means the default for that field, never a crash.
 - A save that can't be read is copied to vibejam-save-broken, then a new game starts.
@@ -174,6 +190,7 @@ every builder's file type-checks from the first minute. Only the lead changes na
 | combo | perks | current multiplier |
 | firstTime | perks | kind, its joke |
 | goldenEaten | world | position |
+| giantPiece | game | area, piece, how many are left, position |
 | giantEaten | game | area |
 | areaOpened, areaEntered | world | area |
 | requestGiven, requestDone | requests | the request, its reward |
@@ -196,7 +213,7 @@ every builder's file type-checks from the first minute. Only the lead changes na
 - Files in src/content/ hold plain data only: no imports except import type, no functions, no enums.
 - Every upgrade row uses these field names: name, stat, times or plus, costs (one per level), sizes (one per level).
 - Every part has one update(dt) called by src/main.ts in a fixed order: input, player, world, game, perks,
-  requests, helpers, camera, fx, ui, draw. dt is in seconds and never more than 0.05.
+  requests, helpers, camera, ground, fx, ui, draw. dt is in seconds and never more than 0.05.
 - While cards or the pause menu are open, everything except ui, fx and drawing stops. The shop never pauses.
 
 **Test controls.** window.__debug works in every build, because all testing uses it:
@@ -215,6 +232,12 @@ Absurd things, described like a calm instruction manual. The game never knows it
 - Sounds and visuals may be loud. The words stay calm.
 
 ## 10. Look
+prompts/briefs/graphics.md says how to get there.
+- Three layers in every picture: something close (cover, food), the place itself, and the distance: soft clouds and two or
+  three rows of hills or skyline, each paler and bluer than the one in front.
+- The shop, the cards and the collection are pages of the same thing: a worn owner's manual for the machine, with notes
+  somebody scribbled in the margins. If the theme suggests a better object, use that one everywhere.
+- Margin notes are jokes, at most 6 words. Everything the player needs is in the plain, printed part.
 - Bright, flat colors, low-poly, one style everywhere. Each area has its own ground, sky and two accents.
 - Food must stand out from the ground at a glance. Squint test: can you still see what's edible?
 - Food you can eat leans toward the machine when it's in range. Too-big things stay perfectly still.
@@ -232,6 +255,12 @@ Voters may have weak laptops. Keep 60 frames per second.
 - Find nearby things with a simple grid, not by checking everything against everything.
 - Create nothing new inside update loops. Reuse vectors.
 - Pixel ratio at most 2. Shadow map at most 2048.
+- Ground cover: at most 60,000 triangles of the 150,000, in at most 4 draw calls, and only near the player.
+- **Automatic quality.** There are three levels: high, medium, low. While the first frames are drawn, the game times about 20
+  of them and picks a level in under a second. If it later stays under 45 frames per second for 5 seconds, it goes down
+  one level, and never up again by itself.
+  Levels change only the pixel ratio, how dense the cover is, the shadows, the particles and the effects over the whole
+  picture. Never what you can eat, and never the rules. The pause menu has the choice: automatic, high, medium, low.
 
 ## 12. Traps we already know
 1. InstancedMesh hides everything when its first position leaves the screen. Turn off frustumCulled on it.
@@ -243,7 +272,10 @@ Voters may have weak laptops. Keep 60 frames per second.
 7. Eating, selling and buying can all happen in one frame. Never spend money twice.
 8. A perk can be earned while on the base or during a growth. Queue the cards, show one set at a time.
 9. File paths break when the game is opened by double-clicking. Everything must be inside the HTML file.
-10. The giant must be reachable and edible at exactly the fourth growth of its area, never one later.
+10. Ground cover drawn as thousands of separate objects kills every laptop. Use instances around the player that are reused
+    as they move, and one small picture of the area that remembers where the trail is.
+11. A giant's falling pieces must never bury or trap the player, or land where suction can't reach.
+12. The giant must be reachable and edible at exactly the fourth growth of its area, never one later.
 
 ## 13. Room to grow
 The jam version lasts a few hours. If people like it, it becomes a game that lasts for days (docs/AFTER-JAM.md). Don't

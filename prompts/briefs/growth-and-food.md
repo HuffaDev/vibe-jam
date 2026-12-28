@@ -4,7 +4,7 @@ Goal: growing is the best moment in the game. What blocked you a second ago is n
 Files: src/game.ts, src/player.ts, src/world.ts, src/models.ts, src/models/, src/content/foods.ts,
 src/content/areas.ts. SPEC sections 4, 5, 6, 8, 11 and 12 apply.
 
-**Minimum version:** steps 1 to 5, with basic shapes.
+**Minimum version:** steps 1 to 6, with basic shapes and a giant of 20 pieces in 3 stages.
 
 ## Build in this order
 1. **All stats** through game.stat(), with the effects from SPEC section 6. Upgrades change play at once,
@@ -22,9 +22,14 @@ src/content/areas.ts. SPEC sections 4, 5, 6, 8, 11 and 12 apply.
    - Push the player out of anything solid. Drive on without losing speed
 5. **Restocking** from SPEC section 5, with the new tier appearing right away around the player.
 6. **The giant of area 1.** One huge thing near the edge, visible from the base from the first second. At size
-   4 it can be eaten: it takes 3 seconds of holding suction on it, shaking and shrinking, then goes down with
-   a gulp. It fills no tank and pays 35% of the next growth price. Until it's eaten, Grow stays locked at size
-   4. Send giantEaten. Wave 2 opens the next area.
+   4 it can be eaten, piece by piece, as SPEC section 5 describes. This is the best moment of the first ten
+   minutes, so build it well:
+   - Its pieces and stages are data in src/content/areas.ts: shape, place, turn, color, stage. A new giant is
+     only a new list
+   - The pieces of one stage come off faster and faster, then there's a short pause before the next stage
+   - Send giantPiece for every piece, and giantEaten for the last one. Together they pay 35% of the next
+     growth price
+   - Until it's gone, Grow stays locked at size 4. Wave 2 opens the next area
 7. **Free models**, only after 1 to 6 work, and for at most 6 minutes. See below.
 
 ## Free models
@@ -57,7 +62,9 @@ src/content/areas.ts. SPEC sections 4, 5, 6, 8, 11 and 12 apply.
 - [ ] After growing, food that was solid can be eaten right away
 - [ ] At every size from 0 to 16: driving, camera, suction and the base all still work
 - [ ] Growing against a wall, a giant or the edge never traps the player
-- [ ] The giant can't be eaten at size 3, and can at size 4
+- [ ] The giant can't be eaten at size 3, but rattles. At size 4 it comes apart in 10 to 15 seconds
+- [ ] Leaving a half-eaten giant, or reloading, keeps exactly what's left
+- [ ] From far away, the whole giant looks like one thing, and takes under 10 draw calls
 - [ ] There's always edible food within 10 lengths, even after 5 minutes in one spot
 - [ ] The first tank still fills within 12 seconds
 - [ ] Under 80 draw calls

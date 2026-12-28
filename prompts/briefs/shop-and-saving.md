@@ -16,6 +16,8 @@ Files: src/ui.ts, src/save.ts, src/content/upgrades.ts. SPEC sections 3, 6, 7 an
    - Can buy: bright. Too expensive: dim, with a thin bar showing how close you are. Needs a bigger size:
      "Grow first". Grow itself at size 4, 8 or 12: "Eat the giant first". Finished: "Done", and moved to the
      bottom without changing the number keys of the others.
+   - It's a page of the machine's manual, as SPEC section 10 describes: one plain, printed line per upgrade
+     that can be read at a glance while driving, and margin notes around it that change with the level.
    - Grow is always the top row, larger, in its own color, and always key 1.
    - Holding a key buys once, not over and over. Clicking works too.
 3. **Reasons to come back.** The cheapest thing you can't afford yet shows how far away it is, also in the HUD
@@ -24,7 +26,7 @@ Files: src/ui.ts, src/save.ts, src/content/upgrades.ts. SPEC sections 3, 6, 7 an
 5. **HUD** from SPEC section 10. Money counts up smoothly but is never more than half a second behind. The
    tank bar turns a warning color when full. Leave room for the perk meter.
 6. **Saving** in src/save.ts, everything in SPEC section 7.
-7. **Pause menu** on Esc: continue, sound on or off, erase save with two separate confirmations.
+7. **Pause menu** on Esc: continue, sound on or off, quality, erase save with two separate confirmations.
 8. **Save code** from SPEC section 7, in the pause menu, below everything else.
 9. **toast(text)**: small, bottom middle, 2 seconds, at most 3 on screen, no repeats of the same text in a
    row.

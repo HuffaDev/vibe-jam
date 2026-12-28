@@ -1,5 +1,6 @@
-Playtest. Play the game like someone who has never seen it, and tell me where it gets dull, confusing or
-annoying. Change nothing. You have 8 minutes.
+Playtest. Used in every polish round, and on its own whenever I want an honest look. Play the game like
+someone who has never seen it, and tell me where it gets dull, confusing or annoying. Change nothing. You have
+8 minutes.
 
 Play the last working version in the browser, with real keys, starting without a save. No test controls for
 the first part, because a stranger doesn't have them.

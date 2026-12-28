@@ -1,4 +1,5 @@
-Wave 1: shop and saving, growth and food, machine and sound. Reports by 1:52, connected by 2:05.
+Wave 1: shop and saving, growth and food, machine and sound. It should take 10 to 15 minutes, 30 at the very
+most.
 
 What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
@@ -15,14 +16,21 @@ the blanks filled in, plus my notes for its files:
 | B | prompts/briefs/growth-and-food.md | src/game.ts, src/player.ts, src/world.ts, src/models.ts, src/models/, src/content/foods.ts, src/content/areas.ts |
 | C | prompts/briefs/machine-and-sound.md | src/machine.ts, src/fx.ts |
 
-You own everything else. While they work, don't touch their files. Improve the light, ground and sky in
-src/main.ts, so the first screenshot already looks good.
+You own everything else. While they work, don't touch their files. Build the look of area 1 in src/ground.ts,
+following sections 1 and 2 of prompts/briefs/graphics.md, in this order:
+1. Light, sky, fog, clouds and the distance
+2. The ground cover, and the trail the machine leaves in it
+3. Automatic quality in src/quality.ts
 
-If someone isn't back by 1:55, tell them to stop and report what they have.
+Stop after a finished step when the others are back. The first screenshot should already look good.
+
+If someone isn't back after 12 minutes, tell them to stop and report what they have.
 
 When all 3 are back, connect everything. These moments cross several files, so nobody else will get them
 right:
 - **Growing:** the camera, machine, sound, dust and food all react together, not one after the other
+- **The giant:** every piece has its creak, its tumble and its money, the camera holds still enough to watch,
+  and the last piece gets a second of silence
 - **Buying:** the key press, the sound, the change on the machine and the new price happen in the same instant
 - **Selling:** things stream out while the money climbs and the sound rises, and all three end together
 - **Loading a save:** no sounds, texts or animations fire for things that happened last time
@@ -30,7 +38,6 @@ right:
 Then do the finish routine. Pictures: the first purchase, the middle of a growth, size 3 among big food, the
 shop open.
 
-It's 2:00 and not finished? Give me pictures of the last working version so I can post them, then go on. At
-2:10, drop what isn't working and list it.
+25 minutes and not finished? Drop what isn't working and list it. The next prompts can pick it up.
 
 Finish with 5 lines: what's new, what to try, what felt weak, what's unfinished, and the version.

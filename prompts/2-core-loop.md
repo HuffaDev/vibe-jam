@@ -1,6 +1,6 @@
-Build the core loop, and the skeleton everything else plugs into. Deadline 1:35, so check the time as you go.
-Read AGENTS.md and docs/SPEC.md first. Follow SPEC sections 2 to 6, 8, 11 and 12 exactly. Write everything
-fresh: no code from before 1:00 may be reused, also not from git history.
+Build the core loop, and the skeleton everything else plugs into. It should take 10 to 15 minutes, 25 at the
+very most. Check the time as you go. Read AGENTS.md and docs/SPEC.md first. Follow SPEC sections 2 to 6, 8, 11
+and 12 exactly. Write everything fresh: no code from before 1:00 may be reused, also not from git history.
 
 If the Jam day section of AGENTS.md isn't filled in, stop and tell me to finish the reveal first.
 
@@ -17,8 +17,8 @@ package.json and vite.config.js until it reports. Don't wait for it.
 
 Build in this order, so there is always something playable:
 
-1. **Driving.** Ground, light, camera, and the machine as a simple shape. Get this right before anything else,
-   because the player does it for hours. What good feels like:
+1. **Driving.** A ground with two or three soft shades, light, camera, and the machine as a simple shape. Get
+   this right before anything else, because the player does it for hours. What good feels like:
    - It moves the moment a key goes down, and reaches full speed in about half a second
    - It turns where you point it, without sliding. Sliding comes later, and only when you ask for it
    - It leans a little into turns, and the camera follows a moment later, like it's on a rubber band
@@ -39,7 +39,7 @@ Build in this order, so there is always something playable:
 7. **The theme.** The machine looks like the chosen idea, the key element is on screen, and it does something.
 
 Not in this step, even if it's easy: more upgrades, growing, saving, perks, more areas, sound, downloaded
-models, menus. Three subagents build those next.
+models, menus, ground cover, clouds. They come next.
 
 Done when all of these are true. Check each one, don't assume:
 - [ ] Holding W from a fresh start fills the tank within 12 seconds
@@ -51,10 +51,10 @@ Done when all of these are true. Check each one, don't assume:
 - [ ] Someone who has read nothing knows what to do after 5 seconds
 - [ ] Every file in AGENTS.md exists, without type errors, and with under 40 draw calls in total
 
-If it's 1:30 and something isn't done, finish 1, 2, 3, 5 and 6 and leave the rest. Never skip the skeleton:
-the next step depends on it.
+If 20 minutes have passed and something isn't done, finish 1, 2, 3, 5 and 6 and leave the rest. Never skip the
+skeleton: the next step depends on it.
 
-Tools not ready by 1:33? Test by hand in the browser, and take the 4 pictures yourself.
+Tools not ready when you are? Test by hand in the browser, and take the 4 pictures yourself.
 
 Then do the finish routine. Pictures: driving, eating, a full tank, selling. Finish with 5 lines: what works,
 what to try, which feel numbers matter most, what you skipped, and the version.

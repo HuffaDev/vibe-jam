@@ -34,8 +34,10 @@ Made from code with the browser's Web Audio. No audio files.
      things
    - Tank full: two dull thuds. Sell: a quick rising run, longer for bigger sales. Buy: a solid clunk and a
      ding
-   - Too big: a soft bonk, at most twice a second. Boost: a whoosh
-   - Grow: a deep rising swell and a boom, the loudest sound in the game. Giant: a long, awful gulp
+   - Too big: a soft bonk, at most twice a second. Boost: a whoosh. Clearing ground cover: a very soft rustle
+     that follows the speed
+   - Grow: a deep rising swell and a boom, the loudest sound in the game. Giant: each piece creaks, snaps and
+     pops, a bit higher every time, and the last one is a long, awful gulp
    - Perk: three calm notes. Golden: a sparkle. New area: a slow, serious chord
    - Engine: a quiet hum that follows the speed. It must not get annoying in an hour. If unsure, quieter
 5. M turns everything on or off, and the setting is saved.

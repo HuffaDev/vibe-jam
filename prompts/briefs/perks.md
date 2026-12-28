@@ -18,7 +18,9 @@ Magnet, Rear mouth, Popcorn, Bouncy, Golden touch, Bottomless.
 5. **Combo:** each bite raises pay a little, from 1 up to 2 times. It fades slowly after 3 seconds without
    eating. It's a small, friendly number, never a countdown bar.
 6. **Collection:** the first time something is eaten: +5% money forever, a toast with its joke, and an entry
-   in a page in the pause menu. Things not eaten yet show as "?".
+   in the manual, opened from the pause menu. One page per area: a small drawing, the name, the joke, and how
+   many you've eaten. Things not eaten yet show only their outline and one unhelpful note. The cards are
+   torn-out pages of it.
 
 7. **The request line** in src/ui.ts: SPEC section 5 describes it, requestGiven and requestDone tell you when.
    A finished one ticks off, pays, and slides away. Until requests exist, it stays hidden.

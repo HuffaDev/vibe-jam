@@ -1,6 +1,6 @@
 # Brief: the curveball
 
-The lead builds this. It's revealed at 3:15 and must be finished at 3:50. Voters will look for it, so it has
+The lead builds this. It's revealed at 3:15 and must be finished at 3:45. Voters will look for it, so it has
 to be obvious, funny, and part of the game.
 
 ## What kind of thing is it?

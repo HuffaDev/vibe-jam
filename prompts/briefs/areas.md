@@ -24,7 +24,10 @@ Files: src/world.ts, src/models.ts, src/models/, src/content/areas.ts, src/conte
 - 5 foods: two of its first tier, then one for each next tier, with real sizes, values and jokes. They should
   be things you'd expect in that place, and then one you wouldn't
 - Its own ground color, sky, light, and 3 kinds of scenery that make the place clear in one glance
-- A giant that's visible from the base the whole time, so the goal is always in sight
+- A giant that's visible from the base the whole time, so the goal is always in sight. It comes apart in its
+  own way: one is unwrapped, one collapses, one is peeled. What's hidden inside is a surprise
+- Its own ground cover and its own distance, as data for src/ground.ts. List in your report what the lead must
+  add there
 - Its twist from SPEC section 5, in under about 80 lines. The twist belongs to the area's data, so a new area
   can reuse one
 - Under 90 draw calls. Clear away the previous area completely
@@ -46,7 +49,8 @@ area, and all models in the game together under 8 MB.
 ## Done when
 - [ ] Areas 1 to 4: no errors, right colors, right food, the giant in sight
 - [ ] A new player notices each twist within 10 seconds, and twisted food can be caught with a level 0 engine
-- [ ] Each giant can be eaten at exactly its size, and opens the next area once
+- [ ] Each giant comes apart at exactly its size, with at least 4 different stages, and opens the next area
+      once
 - [ ] 20 switches back and forth: draw calls and memory stay the same
 - [ ] Going back and returning loses nothing
 - [ ] The ending appears once, and playing on works, also after a reload

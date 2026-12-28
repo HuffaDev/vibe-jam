@@ -51,9 +51,9 @@ Plan: core = the game fails without it, jam = planned, later = only if ahead, ou
 | Autosave | Saves every few seconds and after each purchase | S | core |
 | Keep roaming | Play on after the ending | S | jam |
 
-## Open questions for Brian
-1. Do parts replace each other (choose one engine) or only ever level up?
-2. Should perks be a handful of huge ones, or dozens of smaller ones?
-3. Is the tone silly, chill or chaotic?
-4. Keyboard only, or controller too?
-5. How should the key element fit: the vehicle, the food, the boss or the narrator?
+## Settled by Brian on 28 December
+1. Parts only level up; nothing is swapped.
+2. About 15 huge perks.
+3. Deadpan silly.
+4. Keyboard only.
+5. How the key element fits is chosen at 1:00 with prompts/1-reveal.md.

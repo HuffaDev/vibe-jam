@@ -1,22 +1,25 @@
 // npm run pacing: plays the economy many times without the game and prints when things happen.
 // Use another table with: npm run pacing -- path/to/table.mjs
-// The pretend player never stops, never misses and buys the cheapest thing first. Real people are slower.
+// The pretend player never stops, never misses and buys the cheapest thing first. Real people are slower,
+// so 1.5 to 4 hours here means roughly 2 to 5 hours for a person.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const RUNS = 200;
 const GIVE_UP_HOURS = 20;
-const GOAL = { firstBuySeconds: 20, minHours: 2, maxHours: 5, longestWaitMinutes: 5, maxMoney: 1e15 };
+const GOAL = { firstBuySeconds: 20, minHours: 1.5, maxHours: 4, longestWaitMinutes: 5, maxMoney: 1e18 };
 
 const path = process.argv[2] ?? 'tools/pacing-table.mjs';
 const table = (await import(pathToFileURL(resolve(path)).href)).default;
 
 const names = new Set(table.upgrades.map((u) => u.name));
 if (!names.has(table.finish)) throw new Error(`finish "${table.finish}" is not an upgrade`);
+if (table.size && !names.has(table.size)) throw new Error(`size "${table.size}" is not an upgrade`);
 for (const u of table.upgrades) {
+  if (u.sizes && (!table.size || u.sizes.length !== u.costs?.length)) throw new Error(`${u.name}: sizes needs table.size, and one entry per cost`);
   if (!(u.stat in table.start)) throw new Error(`${u.name}: unknown stat "${u.stat}"`);
   if (u.after && !names.has(u.after)) throw new Error(`${u.name}: "after" names a missing upgrade "${u.after}"`);
-  if (!u.max && !(u.growth > 1)) throw new Error(`${u.name}: needs a max, or a growth above 1`);
+  if (!u.max && !u.costs && !(u.growth > 1)) throw new Error(`${u.name}: needs a max, a costs list, or a growth above 1`);
 }
 
 function playOnce() {
@@ -26,17 +29,19 @@ function playOnce() {
   let time = 0, money = 0, most = 0, eaten = 0, buys = 0, lastBuy = 0, wait = 0, waitAt = 0, perks = 0;
   let nextPerk = table.perks?.items ?? Infinity;
 
-  const price = (u) => u.cost * (u.growth ?? 1) ** levels[u.name];
-  const forSale = () => table.upgrades.filter((u) => levels[u.name] < (u.max ?? Infinity) && (!u.after || levels[u.after] > 0));
+  const price = (u) => (u.costs ? u.costs[levels[u.name]] : u.cost * (u.growth ?? 1) ** levels[u.name]);
+  const maxLevel = (u) => u.max ?? u.costs?.length ?? Infinity;
+  const forSale = () => table.upgrades.filter((u) => levels[u.name] < maxLevel(u) && (!u.after || levels[u.after] >= (u.afterLevel ?? 1)) && (!u.sizes || levels[table.size] >= u.sizes[levels[u.name]]));
 
   while (time < GIVE_UP_HOURS * 3600) {
     const trip = stats.tank / stats.rate + stats.travel;
     time += trip;
-    money += stats.tank * stats.value + stats.passive * trip;
+    // share: helpers earn this fraction of what the player is earning right now.
+    money += stats.tank * stats.value * (1 + (stats.share ?? 0)) + (stats.passive ?? 0) * trip;
     eaten += stats.tank;
     most = Math.max(most, money);
 
-    while (eaten >= nextPerk) {
+    while (eaten >= nextPerk && perks < (table.perks.max ?? Infinity)) {
       const pool = table.perks.pool;
       let pick = Math.random() * pool.reduce((sum, perk) => sum + perk.chance, 0);
       const perk = pool.find((p) => (pick -= p.chance) < 0) ?? pool[0];

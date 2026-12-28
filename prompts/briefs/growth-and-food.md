@@ -1,0 +1,50 @@
+# Brief: growth and food
+
+Goal: growing is the best moment in the game. What blocked you a second ago is now lunch.
+Files: src/game.ts, src/player.ts, src/world.ts, src/models.ts, src/models/, src/content/foods.ts, src/content/areas.ts.
+SPEC sections 4, 5, 6, 8, 11 and 12 apply.
+
+## Build in this order
+1. **All stats** through game.stat(), with the effects from SPEC section 6. Upgrades change play at once, without a reload.
+2. **Area 1's food** from the theme plan in AGENTS.md: 5 kinds. Two of tier 0, then one each of tiers 1, 2 and 3. Each
+   has a real size in machine lengths, a value from the SPEC, and a one-line joke for the collection. Basic shapes first.
+3. **Too big:** solid, bump and slide, "Too big." Things one tier too big wobble a little when bumped, as a promise.
+4. **Growing.** When it's bought:
+   - The game slows to a third for half a second, while the machine swells with a small overshoot
+   - The camera pulls back over one second
+   - Everything that just became edible hops once and changes from still to leaning toward you
+   - Send the grew event. Sound, shaking and particles come from src/fx.ts
+   - Push the player out of anything solid. Drive on without losing speed
+5. **Restocking** from SPEC section 5, with the new tier appearing right away around the player.
+6. **The giant of area 1.** One huge thing near the edge, visible from the base from the first second. At size 4 it can be
+   eaten: it takes 3 seconds of holding suction on it, shaking and shrinking, then goes down with a gulp. It fills no
+   tank and pays 35% of the next growth price. Until it's eaten, Grow stays locked at size 4. Send giantEaten. Wave 2 opens the next area.
+7. **Free models**, only after 1 to 6 work, and for at most 6 minutes. See below.
+
+## Free models
+- Find them with the Mint tool search_free_3d_models: style "low-poly", max_triangles 1500, one or two plain words. If the
+  tool isn't there, keep basic shapes and say so.
+- Only a "named" match that clearly shows the right thing. A wrong model is worse than a good box.
+- You may download those GLB files into src/models/, and only those: from the glbUrl it returns, at most 300 KB
+  each, at most 6 for this area.
+- Import them with ?url so they end up inside the single HTML file. Never public/, never a web address at runtime.
+- Most files are scaled to 1.9 meters. Set the real size yourself, put the lowest point on the ground, and turn the
+  front the right way.
+- Merge each model into as few materials as possible, then draw copies with InstancedMesh.
+- A model that fails to load falls back to its basic shape. The game never waits for models.
+
+## Watch out for
+- Every distance uses machine lengths. Any fixed number of meters will be wrong at size 8.
+- Turning at top speed at sizes 0, 4, 8 and 16: the machine must always reach the base.
+- Shadows, fog and how far the camera can see all have to grow too.
+- Buying Grow twice quickly must give two clean growths, not a broken half.
+
+## Done when
+- [ ] From a fresh start, the first growth comes within about 3 minutes of normal play
+- [ ] After growing, food that was solid can be eaten right away
+- [ ] size(0) to size(16) through __debug: driving, camera, suction and the base all still work
+- [ ] Growing against a wall, a giant or the edge never traps the player
+- [ ] The giant can't be eaten at size 3, and can at size 4
+- [ ] There's always edible food within 10 lengths, even after 5 minutes in one spot
+- [ ] The first tank still fills within 12 seconds
+- [ ] Under 80 draw calls

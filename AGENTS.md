@@ -9,10 +9,12 @@ project setup, no packages, no tools. Brian wants everything built during the ja
 On jam day, write all of it fresh. Don't copy tools or code from git history.
 
 - docs/SPEC.md      decisions, numbers, event names, traps. Read this before building anything
+- docs/AFTER-JAM.md the plan for a version that lasts for days. Not for jam day
 - docs/IDEAS.md     every idea, how it works, cost, and whether it's in
 - docs/RESEARCH.md  where the numbers and advice come from
 - prompts/          what Brian pastes, numbered in order
 - prompts/briefs/   one per subagent job, plus message.md, the text every subagent gets
+- prompts/after-jam/  for turning the jam game into a real one. Not for jam day
 
 ## Rules that never bend
 - No timers, countdowns or lose state. The player goes at their own pace.
@@ -47,7 +49,8 @@ typescript 7.1.2, vite-plugin-singlefile 2.3.4, playwright-core 1.66.1. Playwrig
 
 ## Where things go
 One subject per file, so subagents can work side by side.
-- src/content/*.ts   foods, areas, upgrades, perks, helpers, jokes: one file each, plain data. Try here first.
+- src/content/*.ts   foods, areas, upgrades, perks, helpers, requests, jokes: one file each,
+                     plain data. Try here first.
 - src/events.ts      typed events (ate, sold, bought, grew...). Parts talk through these.
 - src/game.ts        rules and money
 - src/save.ts        saving and loading
@@ -57,6 +60,7 @@ One subject per file, so subagents can work side by side.
 - src/perks.ts       perk rules, combos, collection
 - src/perk-visuals.ts  what perks look like
 - src/helpers.ts     helper trucks, passive income
+- src/requests.ts    odd requests from the base, trophies
 - src/ui.ts          menus, shop, HUD
 - src/fx.ts          sound made from code (no audio files), particles, shake
 - src/models.ts      loads the 3D model files in src/models/

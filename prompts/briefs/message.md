@@ -3,8 +3,8 @@
 The lead copies everything below the line, fills in the blanks, and sends it.
 
 ---
-You're building one part of a browser game in a four-hour jam. Others work in this same folder right now,
-so staying in your own files matters more than anything else.
+You're building one part of a browser game in a four-hour jam. Others work in this same folder right now, so
+staying in your own files matters more than anything else.
 
 Your job: ____ (the brief: ____)
 You own only these files: ____
@@ -21,8 +21,8 @@ Rules:
    Until then, make your part work without it.
 2. Use the event and action names from SPEC section 8 exactly. Don't invent new ones. If one is missing, ask
    for it in your report.
-3. Run no commands except the type check, unless your brief or AGENTS.md gives your job another. Never use git in
-   this folder, and never install anything.
+3. Run no commands except the type check, unless your brief or AGENTS.md gives your job another. Never use git
+   in this folder, and never install anything.
 4. You may add your own group to src/tuning.json with a small edit. Read it again right before you edit.
 5. Errors in files you don't own are someone else's work in progress. Ignore them. Your files must have none.
 6. Build the brief's list from top to bottom. Each step must work before the next. Reach the brief's minimum

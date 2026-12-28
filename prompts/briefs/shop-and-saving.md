@@ -25,7 +25,8 @@ Files: src/ui.ts, src/save.ts, src/content/upgrades.ts. SPEC sections 3, 6, 7 an
    tank bar turns a warning color when full. Leave room for the perk meter.
 6. **Saving** in src/save.ts, everything in SPEC section 7.
 7. **Pause menu** on Esc: continue, sound on or off, erase save with two separate confirmations.
-8. **toast(text)**: small, bottom middle, 2 seconds, at most 3 on screen, no repeats of the same text in a
+8. **Save code** from SPEC section 7, in the pause menu, below everything else.
+9. **toast(text)**: small, bottom middle, 2 seconds, at most 3 on screen, no repeats of the same text in a
    row.
 
 ## Watch out for
@@ -39,6 +40,9 @@ Files: src/ui.ts, src/save.ts, src/content/upgrades.ts. SPEC sections 3, 6, 7 an
 - [ ] Every row shows the right state for: no money, enough money, too small, finished
 - [ ] Prices match SPEC section 6 at sizes 0, 1, 4 and 15
 - [ ] Reloading gives back exactly the same money, levels, size and tank
+- [ ] A save code copied, the game erased, the code pasted: everything is back. A cut-off or edited code is
+      refused with a calm line, and changes nothing
+- [ ] Typing in the save code box never drives, buys or mutes
 - [ ] Loading an empty save, a broken one, one with missing fields, and one with text instead of numbers never
       crashes
 - [ ] Everything can be read at 600x900 and at 1920x1080

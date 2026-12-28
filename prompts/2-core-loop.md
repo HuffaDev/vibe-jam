@@ -5,9 +5,9 @@ fresh: no code from before 1:00 may be reused, also not from git history.
 If the Jam day section of AGENTS.md isn't filled in, stop and tell me to finish the reveal first.
 
 **First, in under 3 minutes: the project.** Install the approved packages from AGENTS.md. Set up strict
-TypeScript, a dev server, and a build that puts everything into the single file dist/index.html, models included.
-Add a .gitignore for node_modules, dist and submit if there isn't one. Show one colored cube, and open the built
-file from disk to prove that it works.
+TypeScript, a dev server, and a build that puts everything into the single file dist/index.html, models
+included. Add a .gitignore for node_modules, dist and submit if there isn't one. Show one colored cube, and
+open the built file from disk to prove that it works.
 
 **Then start 1 subagent for the tools**, so they're ready when the game is. It gets the text in
 prompts/briefs/message.md with the blanks filled in, and the brief prompts/briefs/tools.md. It owns tools/,

@@ -4,7 +4,7 @@ Goal: "I'm eating a WHAT now?" every time a new area opens.
 Files: src/world.ts, src/models.ts, src/models/, src/content/areas.ts, src/content/foods.ts. SPEC sections 4,
 5, 9, 10 and 12 apply. The theme plan in AGENTS.md has names, colors, foods and giants for all four areas.
 
-**Minimum version:** steps 1 to 3, and the ending after area 2.
+**Minimum version:** steps 1 to 3 with the twist of area 2, and the ending after area 2.
 
 ## Build in this order
 1. **Area 2, complete,** before you start on area 3. It's the last area many voters see.
@@ -25,7 +25,8 @@ Files: src/world.ts, src/models.ts, src/models/, src/content/areas.ts, src/conte
   be things you'd expect in that place, and then one you wouldn't
 - Its own ground color, sky, light, and 3 kinds of scenery that make the place clear in one glance
 - A giant that's visible from the base the whole time, so the goal is always in sight
-- One small surprise that only exists there and costs under 30 lines
+- Its twist from SPEC section 5, in under about 80 lines. The twist belongs to the area's data, so a new area
+  can reuse one
 - Under 90 draw calls. Clear away the previous area completely
 
 ## Free models
@@ -38,9 +39,13 @@ area, and all models in the game together under 8 MB.
   return.
 - Opening an area, a perk and a sale can happen in the same second. Show them one after the other.
 - Someone who saved in area 3 loads into area 3.
+- Fleeing food never leaves the map or hides where you can't reach it. Charging food never pins you against a
+  wall.
+- Area 4's flying uses push() from the player. Say in your report what else you need there.
 
 ## Done when
 - [ ] Areas 1 to 4: no errors, right colors, right food, the giant in sight
+- [ ] A new player notices each twist within 10 seconds, and twisted food can be caught with a level 0 engine
 - [ ] Each giant can be eaten at exactly its size, and opens the next area once
 - [ ] 20 switches back and forth: draw calls and memory stay the same
 - [ ] Going back and returning loses nothing

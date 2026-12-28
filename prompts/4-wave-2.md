@@ -1,4 +1,4 @@
-Wave 2: perks, areas, helpers, and drift boost. Reports by 2:35, connected by 2:55.
+Wave 2: perks, areas with twists, helpers and requests, and drift boost. Reports by 2:35, connected by 2:55.
 
 What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
@@ -15,7 +15,7 @@ the blanks filled in, plus my notes for its files:
 |---|---|---|
 | A | prompts/briefs/perks.md | src/perks.ts, src/perk-visuals.ts, src/content/perks.ts, src/content/jokes.ts, src/ui.ts |
 | B | prompts/briefs/areas.md | src/world.ts, src/models.ts, src/models/, src/content/areas.ts, src/content/foods.ts |
-| C | prompts/briefs/helpers.md | src/helpers.ts, src/machine.ts, src/content/upgrades.ts, src/content/helpers.ts |
+| C | prompts/briefs/helpers.md | src/helpers.ts, src/requests.ts, src/machine.ts, src/content/upgrades.ts, src/content/helpers.ts, src/content/requests.ts |
 
 You own everything else, including src/game.ts, src/player.ts, src/save.ts and src/fx.ts.
 
@@ -35,6 +35,8 @@ When all 3 are back, connect everything. These moments cross several files:
   shows the way
 - **Entering an area:** new colors, food, helpers and shop rows all arrive together, behind one fade
 - **Picking a perk:** it works the moment the cards close, with a sound and something to see
+- **Finishing a request:** the line, the money, the sound and the trophy come together, also in the middle of
+  a boost
 - **Saves from wave 1** load without losing anything, and get the new fields
 
 Then do the finish routine. Visit every area and give yourself every perk. Pictures: perk cards open, a wild

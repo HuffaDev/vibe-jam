@@ -36,8 +36,11 @@ The key element is visible in the first 10 seconds. The curveball appears within
 | Space (hold in a turn, let go) | Drift, then boost. Optional, never required |
 | 1 to 9 | Buy the shop item with that number, while on the base |
 | 1, 2, 3 | Pick a perk card while cards are open |
+| R | Swap the request, while on the base |
 | Esc | Pause menu: continue, sound on or off, erase save |
 | M | Sound on or off |
+
+- While a text box is open, keys belong to it. The machine doesn't move and nothing gets bought.
 
 - Read event.code, not event.key, so other keyboard layouts and Caps Lock work.
 - Stop the browser's own action for Space and the arrow keys.
@@ -72,6 +75,28 @@ Everything is measured in machine lengths, so it feels the same at every size.
   Restock out of sight, at least as fast as the player can eat, at most 600 things at once.
 - Put 12 small things straight ahead of the start, so the first tank fills by driving forward.
 - Never spawn things on the player, on the base, or inside each other.
+
+**Every area changes how you play.** Bigger numbers alone get boring; repetition is the main complaint about games
+like this one. Each area has one twist, dressed up in the theme:
+
+| Area | Twist | Rules |
+|---|---|---|
+| 1 | None. Learn to drive and eat | - |
+| 2 | Food runs away | Notices you at 4 lengths, flees at 40% of your top speed, tires after 3 seconds. Cornering it or coming from behind works better than chasing |
+| 3 | Food fights back | Some of it charges, bumps you aside, or sticks to the machine until you make a sharp turn. Nothing is ever lost |
+| 4 | Nothing stays on the ground | Things float up and drift. Bumps send you flying in slow arcs, and you can eat in the air |
+
+- About a third of the food has the twist. The rest behaves normally, so there's always an easy meal.
+- A twist may slow earning by at most a fifth. Twisted food pays double to make up for it.
+- The player understands it within 10 seconds, without a text explaining it.
+
+**Requests from the base.** Now and then the base asks for something odd: "Bring nine gnomes. Don't ask."
+- The first comes after the first growth, the next about 60 to 90 seconds after the last one was finished.
+- One at a time, shown as one small line below the money, with progress. No time limit, no penalty, no nagging.
+- It's always possible in the current area. R on the base swaps it for another one.
+- Kinds: a number of one food, one of each kind, a full tank of one kind only, something golden, bump something
+  5 times, eat 10 things during a single boost, bring something from an older area.
+- Finishing one pays 10% of the next growth price and earns a small trophy that stays on the machine, up to 12.
 
 ## 6. Money
 Tested in a simulation before the jam: a perfect player finishes in about 1.9 hours, a person in about 2.5 to 3.
@@ -116,13 +141,18 @@ scientific notation, never NaN. If money is ever not a real number, keep the las
 - One localStorage entry named vibejam-save, holding a version number and the fields below.
 - Save after every purchase, perk, growth and new area, every 5 seconds, and when the page is hidden.
 - Fields: version, money, size, level of each upgrade, perks owned, perk progress, kinds eaten, areas
-  opened and cleared, current area, tank contents, sound on or off, totals for the ending.
+  opened and cleared, current area, tank contents, current request and trophies, sound on or off, totals for the
+  ending, time of the last save.
 - Loading: check every field. Missing or wrong means the default for that field, never a crash.
 - A save that can't be read is copied to vibejam-save-broken, then a new game starts.
 - If localStorage is blocked, the game plays normally and says once that it can't save.
 - A loaded game starts on the base in the current area, never inside something solid.
 - Erase asks twice, with the second button in a different place. It is the only way to lose progress.
 - New fields later: add them with a default. Never rename or reuse a field.
+- **Save code.** Browsers can delete saved games. Safari may do it after a week without a visit. The pause menu shows
+  the whole save as text in a box, already selected, with a copy button. If copying by button isn't allowed, Ctrl+C
+  still works. Pasting a code checks it exactly like loading does, shows its size and money, asks once, and keeps the
+  replaced game as vibejam-save-before-import.
 
 ## 8. How the parts talk
 The lead builds this skeleton in the core loop, with do-nothing versions of whatever comes later, so
@@ -146,6 +176,7 @@ every builder's file type-checks from the first minute. Only the lead changes na
 | goldenEaten | world | position |
 | giantEaten | game | area |
 | areaOpened, areaEntered | world | area |
+| requestGiven, requestDone | requests | the request, its reward |
 | loaded | save | nothing |
 
 **Actions** (ask another part to do something)
@@ -156,19 +187,20 @@ every builder's file type-checks from the first minute. Only the lead changes na
 | player | position, heading, speed, size, length; push(direction, strength); boost(strength) |
 | world | eatAround(position, radius); pull(position, radius, strength); spawn(kind, position); nearest(position, highest tier); goTo(area) |
 | perks | has(perk); open the cards when ready |
+| requests | current(), with its text and progress; swap() |
 | fx | play(sound); burst(position, color, amount); shake(amount); popText(position, text) |
 | ui | toast(text); showCards(choices, what to do when picked); isPaused() |
 
-- Rules files (game, save, perks) never touch Three.js, the page or the keyboard. What perks look like goes in
+- Rules files (game, save, perks, requests) never touch Three.js, the page or the keyboard. What perks look like goes in
   src/perk-visuals.ts. The one exception: save uses localStorage and page events.
 - Files in src/content/ hold plain data only: no imports except import type, no functions, no enums.
 - Every upgrade row uses these field names: name, stat, times or plus, costs (one per level), sizes (one per level).
 - Every part has one update(dt) called by src/main.ts in a fixed order: input, player, world, game, perks,
-  helpers, camera, fx, ui, draw. dt is in seconds and never more than 0.05.
+  requests, helpers, camera, fx, ui, draw. dt is in seconds and never more than 0.05.
 - While cards or the pause menu are open, everything except ui, fx and drawing stops. The shop never pauses.
 
 **Test controls.** window.__debug works in every build, because all testing uses it:
-money(amount), size(number), area(number), perk(name), fillPerk(), golden(), giant(), buyAll(), and
+money(amount), size(number), area(number), perk(name), fillPerk(), golden(), giant(), request(kind), buyAll(), and
 state(), which returns money, size, area, tank, tank size, position, heading, base position, position of the
 nearest food, levels, perks and whether cards are open. window.__renderer is the Three.js renderer.
 
@@ -212,3 +244,13 @@ Voters may have weak laptops. Keep 60 frames per second.
 8. A perk can be earned while on the base or during a growth. Queue the cards, show one set at a time.
 9. File paths break when the game is opened by double-clicking. Everything must be inside the HTML file.
 10. The giant must be reachable and edible at exactly the fourth growth of its area, never one later.
+
+## 13. Room to grow
+The jam version lasts a few hours. If people like it, it becomes a game that lasts for days (docs/AFTER-JAM.md). Don't
+build any of that during the jam. Just don't block it:
+- Areas, foods, upgrades, perks and requests are lists of any length. Never write "4 areas" or "16 sizes" into the rules.
+- Everything has a fixed text id. Saves store ids, never positions in a list, so new entries can go anywhere.
+- An unknown id in a save is kept and ignored, never deleted. It may come from a newer version.
+- What belongs to the machine (money, size, levels, perks, tank, areas opened) sits in its own part of the save, apart
+  from what belongs to the player (collection, trophies, settings). One day there may be more than one machine.
+- Money can go far past a quadrillion. After Qa come Qi, Sx, Sp, Oc, No, Dc. Then e33 and so on is fine.

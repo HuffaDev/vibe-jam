@@ -1,10 +1,10 @@
-# Brief: helpers and odd parts
+# Brief: helpers, requests and odd parts
 
 Goal: it feels good to have employees. They're bad at it, but there are many of them.
-Files: src/helpers.ts, src/machine.ts, src/content/upgrades.ts, src/content/helpers.ts (names and lines). SPEC
-sections 6, 8, 9 and 11 apply.
+Files: src/helpers.ts, src/machine.ts, src/content/upgrades.ts, src/content/helpers.ts (names and lines),
+src/requests.ts, src/content/requests.ts. SPEC sections 5, 6, 8, 9 and 11 apply.
 
-**Minimum version:** steps 1 to 4.
+**Minimum version:** steps 1 to 5, with 6 requests.
 
 ## Build in this order
 1. **Helper row** in the shop: 8 levels, sizes and prices from SPEC section 6. It appears when area 2 opens.
@@ -16,10 +16,13 @@ sections 6, 8, 9 and 11 apply.
    small text.
 4. **Cleared areas:** each pays 5% of your income. One calm line in the shop says how much comes in from
    helpers and areas.
-5. **Odd parts:** one new row each in areas 2, 3 and 4, with 4 levels. 1.3 times all money per level, and
+5. **Requests** from SPEC section 5. At least 12 to choose from, written for the theme, never the same one
+   twice in a row. Send requestGiven and requestDone; the line on screen is drawn in src/ui.ts. Trophies are
+   tiny things from finished requests, tied to the back of the machine.
+6. **Odd parts:** one new row each in areas 2, 3 and 4, with 4 levels. 1.3 times all money per level, and
    something strange and visible on the machine that grows with each level. Make it fit the theme. Small
    effects only: it wobbles, points at the giant, waves at helpers.
-6. **Personality:** each helper has a name and, rarely, says a deadpan line. At most one line every 20 seconds
+7. **Personality:** each helper has a name and, rarely, says a deadpan line. At most one line every 20 seconds
    in total.
 
 ## Watch out for
@@ -35,5 +38,6 @@ sections 6, 8, 9 and 11 apply.
 - [ ] Buying a helper: within 2 seconds a truck visibly drives out of the base
 - [ ] 8 helpers for 5 minutes: none stuck, no slowdown, at most 10 more draw calls
 - [ ] Their income is 64% of yours with 8 helpers, give or take a little, also after an upgrade
-- [ ] Levels, areas and income are right after a reload
+- [ ] Levels, areas, income, the current request and trophies are right after a reload
+- [ ] Every request can be finished in the area where it's given, and swapping always gives a different one
 - [ ] Each odd part is clearly visible from behind at level 1

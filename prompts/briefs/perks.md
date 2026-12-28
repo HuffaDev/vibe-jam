@@ -20,6 +20,9 @@ Magnet, Rear mouth, Popcorn, Bouncy, Golden touch, Bottomless.
 6. **Collection:** the first time something is eaten: +5% money forever, a toast with its joke, and an entry
    in a page in the pause menu. Things not eaten yet show as "?".
 
+7. **The request line** in src/ui.ts: SPEC section 5 describes it, requestGiven and requestDone tell you when.
+   A finished one ticks off, pays, and slides away. Until requests exist, it stays hidden.
+
 ## The 15 perks
 Give them names and lines that fit the theme. The effects stay.
 

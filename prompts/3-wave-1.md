@@ -2,9 +2,9 @@ Wave 1: shop and saving, growth and food, machine and sound. Reports by 1:52, co
 
 What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
-First do the start routine in AGENTS.md. If the tools subagent is still working, let it finish its current step and
-report. What's missing isn't urgent. Then turn my notes into work: fix what takes under 3 minutes now, and
-give the rest to whoever owns those files. Tell me in one line where each note went.
+First do the start routine in AGENTS.md. If the tools subagent is still working, let it finish its current
+step and report. What's missing isn't urgent. Then turn my notes into work: fix what takes under 3 minutes
+now, and give the rest to whoever owns those files. Tell me in one line where each note went.
 
 Then start 3 subagents at the same time, in one message. Each gets the text in prompts/briefs/message.md with
 the blanks filled in, plus my notes for its files:

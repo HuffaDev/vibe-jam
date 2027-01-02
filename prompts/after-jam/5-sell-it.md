@@ -18,7 +18,7 @@ Then tell me:
    missing, in order.
 2. Free in the browser with a paid, bigger version, or paid only? Give me one recommendation.
 3. What we have to check before taking money. Go through the project and list every item with its license:
-   - Every 3D model, font, sound and package, with proof that selling is allowed. The free models should be
+   - Every 3D model, font, sound and package, with proof that selling is allowed. Use the asset records for Blender sources and ElevenLabs generation dates, terms and permitted uses. The free models should be
      CC0
    - The name: does another game already use it? Search the stores and the web
    - Jam rules: may the game be sold, and who owns the key element and the curveball? I have to ask lidl

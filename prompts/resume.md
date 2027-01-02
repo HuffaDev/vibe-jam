@@ -8,7 +8,7 @@ change anything.
 4. Compare the code with the "Done when" lists for this time of day, in prompts/0-how-to-use.md and the
    prompts it names.
 
-Subagents from the old session are gone. Work they left half done is in the files, so read it before you judge
+Check whether old workers are still active before reassigning their files. Verify the remaining audio allowance and asset handoffs. Work they left half done is in the files, so read it before you judge
 it.
 
 Tell me in 6 lines: what works, what's half done, whether it runs, what isn't saved, how late we are, and the

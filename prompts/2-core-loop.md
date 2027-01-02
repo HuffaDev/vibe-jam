@@ -2,18 +2,26 @@ Build the core loop, and the skeleton everything else plugs into. It should take
 very most. Check the time as you go. Read AGENTS.md and docs/SPEC.md first. Follow SPEC sections 2 to 6, 8, 11
 and 12 exactly. Write everything fresh: no code from before 1:00 may be reused, also not from git history.
 
-If the Jam day section of AGENTS.md isn't filled in, stop and tell me to finish the reveal first.
+Confirm Brian has taken the timestamp screenshot and chosen the reveal before creating anything.
+If either is missing, stop and request it. Set BUILDING for the real jam only. Preserve PRACTICE.
+Read prompts/briefs/asset-budget.md. Check Blender and ElevenLabs access in this session.
 
 **First, in under 3 minutes: the project.** Install the approved packages from AGENTS.md. Set up strict
 TypeScript, a dev server, and a build that puts everything into the single file dist/index.html, models
 included. Add a .gitignore for node_modules, dist and submit if there isn't one. Show one colored cube, and
 open the built file from disk to prove that it works.
 
-**Then start 1 subagent for the tools**, so they're ready when the game is. It gets the text in
-prompts/briefs/message.md with the blanks filled in, and the brief prompts/briefs/tools.md. It owns tools/,
-package.json and vite.config.js until it reports. Don't wait for it.
+**Start three subagents in parallel.** Use prompts/briefs/message.md. Give each a ten-minute handoff.
+- Tools follows prompts/briefs/tools.md and owns tools/, package.json and vite.config.js.
+- The artist follows prompts/briefs/blender-art.md and owns art/blender/ and src/models/hero/.
+- Audio follows prompts/briefs/audio-design.md and owns src/audio.ts and src/audio/.
+  Share prompts/briefs/narrative.md and the approved credit limit. Only this role spends credits.
 
-**Everything else you build yourself, without subagents.**
+The lead builds gameplay with primitive shapes and silent hooks immediately. If only the lead has connector
+access, perform the selected export or generation centrally after the core works. Avoid duplicate calls.
+Before integration, collect reports and stop unfinished work. Transfer ownership explicitly. If audio
+is unfinished, the lead completes the minimum synthesized cues in Wave 1. Embed only
+available files. Verify the GLB and sound after a key press or report which fallbacks are active.
 
 Build in this order, so there is always something playable:
 
@@ -34,12 +42,12 @@ Build in this order, so there is always something playable:
    help, and the title that fades.
 5. **One purchase.** Nozzle at 8, with a plain button and the 2 key. Key 1 is kept for Grow. The machine
    changes so you can see it.
-6. **The skeleton.** Every file AGENTS.md lists, all events and all actions from SPEC section 8, with
+6. **The skeleton.** Every required gameplay module outside delegated paths, all events and all actions from SPEC section 8, with
    do-nothing versions of what comes later. All stats go through game.stat(). Add the test controls.
 7. **The theme.** The machine looks like the chosen idea, the key element is on screen, and it does something.
 
-Not in this step, even if it's easy: more upgrades, growing, saving, perks, more areas, sound, downloaded
-models, menus, ground cover, clouds. They come next.
+Leave further upgrades, growing, saving, perks, additional areas, downloaded scenery, menus, ground
+cover and clouds for the next waves.
 
 Done when all of these are true. Check each one, don't assume:
 - [ ] Holding W from a fresh start fills the tank within 12 seconds
@@ -49,7 +57,7 @@ Done when all of these are true. Check each one, don't assume:
 - [ ] Space and the arrow keys don't scroll the page
 - [ ] The tank never goes over its limit, and selling an empty tank does nothing
 - [ ] Someone who has read nothing knows what to do after 5 seconds
-- [ ] Every file in AGENTS.md exists, without type errors, and with under 40 draw calls in total
+- [ ] Every required gameplay module works with or without optional assets, without type errors, and with under 40 draw calls in total
 
 If 20 minutes have passed and something isn't done, finish 1, 2, 3, 5 and 6 and leave the rest. Never skip the
 skeleton: the next step depends on it.

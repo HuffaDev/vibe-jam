@@ -7,7 +7,7 @@ Files in briefs/ are for the subagents. Never paste those. The ones in after-jam
 |---|---|
 | 12:30 | Restart the computer. Close other apps. Open Claude in this folder |
 | 1:00 | Key element revealed. Paste **1-reveal**. Pick an idea by 1:08 |
-| 1:10 | **Screenshot Claude with the Windows clock showing**, just before the first code. Paste **2-core-loop**. A subagent builds the tools at the same time |
+| 1:10 | **Screenshot Claude with the Windows clock showing**, just before the first code. Paste **2-core-loop**. Tools, Blender and audio start alongside gameplay |
 | about 1:25 | Core loop done. Play for a minute. Paste **3-wave-1** with your notes |
 | about 1:45 | Wave 1 done. Play for a minute. Paste **4-wave-2** with your notes |
 | 2:00 | Check-in 1: post the newest 4 pictures |
@@ -22,6 +22,12 @@ Files in briefs/ are for the subagents. Never paste those. The ones in after-jam
 
 **These times are guesses until you've done a practice run.** Ahead of them? Go straight on, never wait for
 the clock: all the time you gain goes into polish rounds. Only the curveball can't start before 3:15.
+
+## Before the first build
+
+At reveal, tell the lead how many ElevenLabs credits it may spend. A blank allowance means synthesis only.
+Check which connectors the session exposes. Start the game with fallbacks if either is missing.
+Take the timestamp screenshot before any setup, code or asset work. Save it separately for submission.
 
 ## Writing good notes
 Your notes are the most valuable thing in the prompts. Claude can test whether it works, not whether it's fun.

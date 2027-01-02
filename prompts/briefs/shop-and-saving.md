@@ -32,6 +32,9 @@ Files: src/ui.ts, src/save.ts, src/content/upgrades.ts. SPEC sections 3, 6, 7 an
    row.
 
 ## Watch out for
+- Reserve key 1 for Grow and key 2 for Nozzle. Show the giant lock only while its giant remains.
+- Persist the starter count and giant reward state from SPEC section 6, including in exported saves.
+- At maximum size show Grow as complete. Never access a missing price.
 - The shop panel must not cover the machine or the arrow. On narrow windows it goes along the bottom.
 - Saving happens while the page closes, so it must be instant. Don't wait for anything.
 - After erasing, make sure closing the page doesn't save the old game again.

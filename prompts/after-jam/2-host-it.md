@@ -8,6 +8,8 @@ Read AGENTS.md. Then look up the current rules on itch.io, because these notes a
   code. I'd rather say too much than too little
 Sources: itch.io/docs/creators/html5 and itch.io/docs/creators/quality-guidelines
 
+Use the jam asset list to document original Blender work and any ElevenLabs effects or speech actually shipped.
+
 **You prepare, I click.** I create the account, fill in the page, upload and publish. Never ask for my
 password.
 

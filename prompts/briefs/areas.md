@@ -33,8 +33,8 @@ Files: src/world.ts, src/models.ts, src/models/, src/content/areas.ts, src/conte
 - Under 90 draw calls. Clear away the previous area completely
 
 ## Free models
-Follow the "Free models" part of prompts/briefs/growth-and-food.md: at most 6 per area, 6 minutes in total per
-area, and all models in the game together under 8 MB.
+Follow the "Free models" part of prompts/briefs/growth-and-food.md: up to six per area within the remaining time.
+Use prompts/briefs/asset-budget.md for the shared packed model limit including Blender exports.
 
 ## Watch out for
 - Sizes: area 2 begins at size 4, area 3 at 8, area 4 at 12. Everything in it is measured from there.
@@ -53,5 +53,6 @@ area, and all models in the game together under 8 MB.
       once
 - [ ] 20 switches back and forth: draw calls and memory stay the same
 - [ ] Going back and returning loses nothing
+- [ ] The final giant pays once using the last growth price even if later areas were cut.
 - [ ] The ending appears once, and playing on works, also after a reload
 - [ ] A screenshot of each area is recognizable without its name

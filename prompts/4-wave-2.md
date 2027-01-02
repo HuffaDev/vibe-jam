@@ -6,6 +6,8 @@ What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 First do the start routine in AGENTS.md. Then turn my notes into work: fix what takes under 5 minutes now, and
 give the rest to whoever owns those files. Tell me in one line where each note went.
 
+Give A prompts/briefs/narrative.md for manual notes and captions. Give B prompts/briefs/environment.md
+as visual guidance only. The lead connects area data to the ground, audio and quality settings.
 Before anyone starts, make sure these really work, because A and B depend on them: showing any area from the
 data in src/content/areas.ts, and the actions has, pull, eatAround, spawn, push and addBonus.
 

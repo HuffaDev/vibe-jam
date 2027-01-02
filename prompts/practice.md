@@ -11,7 +11,9 @@ Prepare, in under 3 minutes:
 1. In this folder's AGENTS.md, set Status to PRACTICE, and note there that building is allowed here and that
    every clock time in the prompts counts from now: "1:00" is now, "3:10" is in 2 hours and 10 minutes, and so
    on.
-2. Start a new git repository here if there isn't one. Snapshots are automatic, as on jam day.
+2. Preserve PRACTICE through reveal and later sessions. In the practice copy record that snapshots,
+   commits, tags and rollback need Brian's explicit permission each time. Skip them by default.
+   Use local stand-ins for assets and consume no ElevenLabs credits. Never transfer practice assets.
 3. Draw a key element at random. Use the seconds of the current time, not your own taste: 0 to 9 a nervous
    lighthouse, 10 to 19 a goose that gives legal advice, 20 to 29 soup, 30 to 39 everything is slightly
    sticky, 40 to 49 a retired wizard, 50 to 59 a very long hallway

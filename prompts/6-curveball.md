@@ -6,7 +6,7 @@ What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 If the curveball line still has brackets, stop and ask me. Don't guess. If a polish round is still running,
 finish its current step, make sure the game works, and save. Then start here.
 
-**Step 1: ideas**, in under 3 minutes. Read AGENTS.md, docs/SPEC.md, docs/POLISH-LOG.md and
+**Step 1: ideas**, in under 3 minutes. Read AGENTS.md, docs/SPEC.md, docs/POLISH-LOG.md if present and
 prompts/briefs/curveball.md. Then, in one message under 250 words and without code:
 - 3 ways to add the curveball, as its brief describes, and your pick
 - For your pick: the funniest thing that can happen between the curveball and the key element
@@ -14,7 +14,8 @@ prompts/briefs/curveball.md. Then, in one message under 250 words and without co
 
 Stop and wait. I'll answer with a number. If I answer "you pick", use your pick.
 
-**Step 2: build.** Write the curveball into the Jam day section of AGENTS.md and do the start routine. Then
+**Step 2: build.** Give A prompts/briefs/narrative.md and reuse existing audio cues.
+Give B prompts/briefs/engagement.md. Keep starter sales, giant payouts and gates fixed. Write the curveball into the Jam day section of AGENTS.md and do the start routine. Then
 start 3 subagents at the same time, in one message. Each gets the text in prompts/briefs/message.md with the
 blanks filled in, and knows what the curveball is:
 

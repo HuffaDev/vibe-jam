@@ -2,11 +2,17 @@ Polish rounds. The game is built. Now make it fun and good-looking, in rounds, o
 stopping, until the clock says so.
 
 Stop time: [3:10, OR ANOTHER TIME]
+Stop creative changes by 4:00 even if a later time is requested in the template.
 If that still has brackets, use 3:10.
 What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
 
 Read AGENTS.md, docs/SPEC.md, prompts/playtest.md, prompts/briefs/juice.md and prompts/briefs/graphics.md. Do
 the start routine. Then begin round 1.
+Use prompts/briefs/engagement.md for rounds 1, 3 and 5. In graphics rounds give one environment
+owner prompts/briefs/environment.md and prompts/briefs/shaders.md. Use prompts/briefs/blender-art.md
+for targeted silhouette fixes and prompts/briefs/audio-design.md for mix issues. Follow the remaining
+budget in prompts/briefs/asset-budget.md. Reuse existing clips first. Assign one owner per connector.
+If a short practice skipped Wave 2, mark unavailable scenes as skipped and compare the working ones.
 
 **Don't wait for me between rounds.** Don't ask whether to go on, and don't stop because the game is already
 good. Finishing early isn't a success: every minute until the stop time is there to make it better. If I send
@@ -38,8 +44,7 @@ that everyone has their own. For looks they follow prompts/briefs/graphics.md, f
 prompts/briefs/juice.md. You take what crosses several files.
 
 **5. Compare.** Same part, same pictures, old next to new. Is it really better, and does it still run at 60
-frames per second? If it's only different, or you aren't sure, undo that change: put those files back as they
-were in the last version, and leave everything else alone. Undoing is normal: one in four should fail.
+frames per second? If it's only different, or you aren't sure, undo only your own change. Preserve unrelated edits.
 
 **6. Save.** Do the finish routine, without the picture list. Add 4 lines to docs/POLISH-LOG.md (create it in
 round 1): scores before and after, what changed, what was undone, what's next. Read it before each round, so

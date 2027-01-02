@@ -56,7 +56,8 @@ Give them names and lines that fit the theme. The effects stay.
 - Chains: Popcorn's bits don't make more bits. Domino, Big gulp and Tornado together must not eat 600 things
   in one frame. Spread big meals over several frames.
 - Perks never change numbers directly. They use addBonus and the actions in SPEC section 8.
-- A full tank stops eating, also for perks, except where a perk says otherwise.
+- Full tanks stop ordinary perk pickups. Giant pieces remain eligible. Perks cannot bypass giant size gates.
+- During the starter eight, count discoveries and combos but defer all bonus pay per SPEC section 6.
 - After loading, all owned perks work again right away.
 - Money: if a perk more than doubles income on its own, weaken it. Strange is the goal, not richer.
 

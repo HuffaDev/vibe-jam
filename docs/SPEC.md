@@ -69,7 +69,8 @@ Everything is measured in machine lengths, so it feels the same at every size.
 - A thing has a tier from 0 to 15. You can eat it if its tier is at or below your size.
   Area 1 holds tiers 0 to 3, area 2 holds 4 to 7, and so on. The giants are tiers 4, 8, 12 and 16.
 - Too big: it is solid, you bump and slide along it, and it says "Too big." at most once every 2 seconds.
-- A full tank stops suction, shows "Tank full", and the arrow to the base grows.
+- A full tank stops ordinary pickups and perk eating. Keep suction active for eligible giant pieces.
+  Show the base arrow unless aiming at an eligible giant. Giant pieces bypass tank capacity.
 - Selling is automatic on the pad. Everything streams out in under one second, whatever the amount.
 - About 60% of the things on the map are your current tier, 30% lower tiers, and 10% one tier too big.
   Restock out of sight, at least as fast as the player can eat, at most 600 things at once.
@@ -112,17 +113,22 @@ like this one. Each area has one twist, dressed up in the theme:
 - It's always possible in the current area. R on the base swaps it for another one.
 - Kinds: a number of one food, one of each kind, a full tank of one kind only, something golden, bump something
   5 times, eat 10 things during a single boost, bring something from an older area.
-- Finishing one pays 10% of the next growth price and earns a small trophy that stays on the machine, up to 12.
+- Finishing one pays 10% of the reward reference price in section 6 and earns a small trophy that stays on the machine, up to 12.
 
 ## 6. Money
-Tested in a simulation before the jam: a perfect player finishes in about 1.9 hours, a person in about 2.5 to 3.
+The earlier simulation estimated about 1.9 hours for a perfect player. Recheck the revised payouts
+on jam day. The 2.5 to 3 hour human playtime estimate still needs playtesting.
 
 - One thing of tier N is worth 2 to the power N dollars, before bonuses.
 - Prices don't follow one formula. **Growing unlocks the next few upgrade levels.** Without that rule,
   bonuses outran prices in testing and the whole game took six minutes.
 - An upgrade level that needs a bigger size shows "Grow first" instead of a price.
 - You can't grow past size 4, 8 or 12 until that area's giant is eaten. Grow then shows "Eat the giant first".
-- A giant pays 35% of the next growth price, just enough for one Buyer level in the new area.
+- Use the next growth price as the reward reference. At maximum size or the final available giant,
+  use the price paid for the last growth. Lock this reference on the first piece or when a request is issued.
+- A giant pays 35% of that reference in total, independent of sale multipliers. Pay by unique piece ID.
+  The last piece gets the rounding remainder. Save remaining IDs, reference and paid amount together
+  after each piece. Neither a reload nor the ending grants a second payout.
 
 **Growth prices**, for each growth in order: 50, 220, 1,000, 5,000, then 350,000 and 9 times more
 each time after that (3.15 million, 28 million, and so on up to about 11 quadrillion).
@@ -137,10 +143,14 @@ Every other price is a share of the growth price at the size where that level un
 | Buyer | 1.5 times all money | two at every size, 0 to 15 | 30%, then 50% |
 | Helper | One more helper truck, earning 8% of what you earn | 4, 5, 6, 8, 9, 10, 12, 14 | 50% |
 | Odd part (new one in areas 2, 3 and 4) | 1.3 times all money, plus something strange | the 4 sizes of its area | 80% |
-| Grow | Next size, new food | always for sale | the list above |
+| Grow | Next size, new food | until a giant gate or maximum size | the list above |
 
 At size 0 the prices are fixed: Nozzle 8, Tank 14, Engine 22, Buyer 30 then 45.
-The first tank sells for 8, exactly one Nozzle. Keep it that way.
+The first eight ordinary items sold pay $1 each, even across partial sales or reloads. Start with
+untwisted tier-zero food and delay golden spawns until those eight have sold. Record discoveries immediately.
+Apply collection and combo bonuses only to subsequent items. Save the starter count with each sale.
+For older saves with evidence of progression, treat the introductory sales as complete. A full first trip
+earns exactly $8 and buys Nozzle on key 2. Reserve key 1 for Grow.
 
 **Other income**
 - Each cleared area pays 5% of what you earn. Helpers and areas together add up to about 80% of your income at most.
@@ -162,7 +172,8 @@ scientific notation, never NaN. If money is ever not a real number, keep the las
 - Loading: check every field. Missing or wrong means the default for that field, never a crash.
 - A save that can't be read is copied to vibejam-save-broken, then a new game starts.
 - If localStorage is blocked, the game plays normally and says once that it can't save.
-- A loaded game starts on the base in the current area, never inside something solid.
+- A loaded game starts on the base in the current area. Wait for it to leave and re-enter before
+  automatically selling restored cargo.
 - Erase asks twice, with the second button in a different place. It is the only way to lose progress.
 - New fields later: add them with a default. Never rename or reuse a field.
 - **Save code.** Browsers can delete saved games. Safari may do it after a week without a visit. The pause menu shows
@@ -232,6 +243,9 @@ Absurd things, described like a calm instruction manual. The game never knows it
 - Sounds and visuals may be loud. The words stay calm.
 
 ## 10. Look
+Use original Blender GLBs with independently movable parts and procedural equivalents. Use the same
+event cues for embedded ElevenLabs clips and Web Audio fallbacks. Every spoken line has a caption.
+The game remains playable offline and muted. Follow prompts/briefs/asset-budget.md.
 prompts/briefs/graphics.md says how to get there.
 - Three layers in every picture: something close (cover, food), the place itself, and the distance: soft clouds and two or
   three rows of hills or skyline, each paler and bluer than the one in front.

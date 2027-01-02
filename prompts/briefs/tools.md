@@ -24,16 +24,17 @@ and say you're going on with the rest.
      the page loads: the game saves while closing and would overwrite it
    - One last line: OK, or the number of problems
 2. **snapshot** and **back**.
-   - npm run snapshot -- "what works": refuses if the build fails. Otherwise commits everything and tags it
-     v001, v002 and so on
+   - npm run snapshot -- "what works" requires a passing check on the current version. Stage only
+     reviewed project files and tag the resulting commit v001, v002 and so on.
    - npm run back: returns all files to the latest version, or to a named one with -- v003. With -- list,
      shows all versions with their time and text
    - Going back never loses anything. The current state is committed and tagged undone-001 first, then the old
      files are put on top as a new commit. History is never rewritten
    - If the files already match, it says so and does nothing
 3. **pack** (npm run pack). Builds, runs check, and copies the file to submit/ under the game's name. Refuses
-   if check fails or the file is over 20 MB, with the reason. With -- --force it copies anyway and says what's
-   wrong. Prints the full path and the size.
+   if check fails or the file exceeds the channel limit (provisionally 20 MB), with the reason.
+   With -- --force, copy only to a separate diagnostic folder and explain the failure.
+   Print the full path and size.
 4. **shots** (npm run shots). 4 pictures at 1920x1080 into a new folder in submit/, named after the time. A
    short list at the top of the file says for each picture: its name, which keys to hold, for how long, and
    optional code to run first, for example to jump to an area. The picture is taken while the keys are still
@@ -55,6 +56,10 @@ and say you're going on with the rest.
    - Reads the prices from src/content/upgrades.ts once it has them. Node can read .ts files with plain data
 
 ## Watch out for
+- Follow prompts/briefs/asset-budget.md. Preserve the last passing artifact. Exclude credentials,
+  unrelated user files and working Blender scenes from automated snapshots. Never overwrite unrelated
+  files during restore. Exercise Git tests only in a disposable repository with permission in practice.
+- Include starter sales and final giant payouts in pacing. Flag any nonfinite price or balance.
 - Other builders work in this folder. Until you report, never build, commit or tag in it. Try your tools on a
   tiny throwaway page and a throwaway git repository in the temp folder. Paths relative to the current folder
   make that easy.

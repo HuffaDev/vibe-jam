@@ -21,4 +21,5 @@ Stop there and wait for my OK. Then make the changes. Keep every file as short a
 rule should replace an old one where possible. At the end, check that file names, section numbers, file owners
 and times still agree everywhere.
 
+Check whether Blender and audio fallbacks worked independently and whether the asset handoffs delayed play.
 Don't commit.

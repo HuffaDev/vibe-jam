@@ -24,13 +24,16 @@ What I noticed while playing: [YOUR NOTES, OR "NOTHING"]
    - Grow while touching something big. Grow at the edge of the map
    - Touch nothing for 2 minutes. Nothing bad may happen
    - Leave each giant half eaten, reload, and finish it. Do it with a full tank, too
+   - Sell 3 starter items, reload, then sell 5. Verify $8 total, including with discoveries and combos.
+   - Check the final giant and a final request with no next price. Reload and confirm no duplicate reward.
+   - Test a failed model or clip decode, focus loss during suction, muted reload and offline playback.
    - Switch between all quality levels while driving
    - Eat each giant, reach the ending, and keep playing after it
 6. Look at the first 60 seconds with fresh eyes. Can someone who has read nothing tell what to do? Is every
    text spelled right? Does anything look like a placeholder?
 
 7. Still time before 4:35? Start again at step 2 with new subagents that look at other parts: the shop and
-   cards, areas 3 and 4, small and large windows, one hour of play, a game loaded from every version saved
+   cards, areas 3 and 4, small and large windows, a late-game save, a game loaded from every version saved
    today. Go on until a whole hunt finds nothing that a player would notice. Then use what's left on wrong
    spelling, unclear texts, and uneven volume.
 

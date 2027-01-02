@@ -27,12 +27,13 @@ src/content/areas.ts. SPEC sections 4, 5, 6, 8, 11 and 12 apply.
    - Its pieces and stages are data in src/content/areas.ts: shape, place, turn, color, stage. A new giant is
      only a new list
    - The pieces of one stage come off faster and faster, then there's a short pause before the next stage
-   - Send giantPiece for every piece, and giantEaten for the last one. Together they pay 35% of the next
-     growth price
+   - Send giantPiece for every piece, and giantEaten for the last one. Use SPEC section 6 for the total payout.
+     Give each piece a stable ID shared with the Blender export. A full tank never blocks a giant.
    - Until it's gone, Grow stays locked at size 4. Wave 2 opens the next area
 7. **Free models**, only after 1 to 6 work, and for at most 6 minutes. See below.
 
 ## Free models
+Keep Mint files outside src/models/hero/. Count all exports under prompts/briefs/asset-budget.md.
 - Find them with the Mint tool search_free_3d_models: style "low-poly", max_triangles 1500, one or two plain
   words. If the tool isn't there, keep basic shapes and say so.
 - Only a "named" match that clearly shows the right thing. A wrong model is worse than a good box.
